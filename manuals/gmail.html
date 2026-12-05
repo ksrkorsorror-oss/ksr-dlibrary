@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คู่มือวิธีสมัครบัญชี Gmail — ศูนย์ไกล่เกลี่ยข้อพิพาทภาคประชาชน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dde3ec;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --navy: #16324f;
+      --navy-dark: #0e2238;
+      --navy-soft: #eaf1f8;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --callout: #dc2626;
+      --callout-ring: rgba(220, 38, 38, 0.22);
+      --g-blue: #0b57d0;
+      --g-blue-classic: #1a73e8;
+      --g-blue-soft: #e8f0fe;
+      --g-green: #1e8e3e;
+      --g-green-soft: #e6f4ea;
+      --g-red: #d93025;
+      --g-surface: #f0f4f9;
+      --g-border: #747775;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-device: 0 14px 32px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.08);
+      --font: 'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--g-blue-classic);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header Banner (Matching Manual Series Style) */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1e4976 100%);
+      color: #ffffff;
+      padding: 32px 20px 28px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.2vw, 31px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 15px;
+      max-width: 780px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .hero-link-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Prep Bar */
+    .prep-strip {
+      margin-top: 22px;
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .prep-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #f1f5f9;
+    }
+
+    .prep-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Main Content */
+    .main-wrap {
+      padding: 24px 20px 48px;
+    }
+
+    /* Navigation Tabs */
+    .nav-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    .tab-btn {
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--surface-alt);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--g-blue-classic);
+      outline-offset: 2px;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(22, 50, 79, 0.22);
+    }
+
+    .tab-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+    .tab-btn:not(.active) .tab-tag {
+      background: #e2e8f0;
+      color: var(--ink-secondary);
+    }
+
+    .sample-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .guide-section {
+      display: none;
+    }
+    .guide-section.active {
+      display: block;
+    }
+
+    /* Alert Callout */
+    .critical-tip {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #78350f;
+    }
+    .critical-tip strong {
+      color: #92400e;
+    }
+
+    /* Step Jump Bar */
+    .step-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .step-chip {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-chip:hover,
+    .step-chip.highlighted {
+      border-color: var(--callout);
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .step-chip:focus-visible {
+      outline: 2px solid var(--g-blue-classic);
+      outline-offset: 2px;
+    }
+
+    /* Step Cards */
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-card.focused-step {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14), var(--shadow-md);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 880px) {
+      .step-grid {
+        grid-template-columns: 1fr 440px;
+      }
+      .step-grid.desktop-layout {
+        grid-template-columns: 400px 1fr;
+      }
+    }
+
+    .step-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .step-number-pill {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .step-screen-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .step-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .instruction-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .instruction-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .callout-dot {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--callout);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px var(--callout-ring);
+      margin-top: 2px;
+    }
+
+    .ui-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--g-blue-soft);
+      color: #174ea6;
+      border: 1px solid #bfdbfe;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .step-note {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .step-note strong {
+      color: var(--navy);
+    }
+
+    /* Screen Stage */
+    .screen-stage {
+      background: linear-gradient(180deg, #e8eef5 0%, #dde5f0 100%);
+      border-top: 1px solid var(--border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    @media (min-width: 880px) {
+      .screen-stage {
+        border-top: none;
+        border-left: 1px solid var(--border);
+      }
+    }
+
+    .stage-caption {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* =====================================================
+       REALISTIC MOBILE PHONE & GOOGLE ACCOUNT THAI UI
+       ===================================================== */
+    .phone-frame {
+      width: 100%;
+      max-width: 326px;
+      background: #1e293b;
+      border-radius: 34px;
+      padding: 10px;
+      box-shadow: var(--shadow-device);
+      border: 2px solid #334155;
+    }
+
+    .phone-screen {
+      background: #ffffff;
+      border-radius: 25px;
+      overflow: hidden;
+      position: relative;
+      min-height: 495px;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      color: #1f1f1f;
+      border: 1px solid #cbd5e1;
+    }
+
+    .phone-statusbar {
+      height: 28px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1f1f1f;
+      background: #ffffff;
+      z-index: 5;
+    }
+
+    .phone-notch {
+      width: 58px;
+      height: 14px;
+      background: #0f172a;
+      border-radius: 999px;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    /* Interactive Hotspot Annotations */
+    .screen-hotspot {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hotspot-badge {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--callout);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 0 0 4px rgba(220, 38, 38, 0.28);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .hotspot-outline {
+      outline: 2.5px solid var(--callout);
+      outline-offset: 2px;
+      border-radius: 8px;
+      background-color: rgba(254, 226, 226, 0.24);
+    }
+
+    .sample-inline-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Authentic Google Sign-Up UI Elements */
+    .ga-body {
+      padding: 18px 18px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    .ga-wordmark {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .ga-wordmark .g1 { color: #4285f4; }
+    .ga-wordmark .g2 { color: #ea4335; }
+    .ga-wordmark .g3 { color: #fbbc05; }
+    .ga-wordmark .g4 { color: #4285f4; }
+    .ga-wordmark .g5 { color: #34a853; }
+    .ga-wordmark .g6 { color: #ea4335; }
+
+    .ga-heading {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    .ga-subtitle {
+      font-size: 12.5px;
+      color: #444746;
+      margin: 0 0 14px;
+    }
+
+    .ga-field {
+      border: 1.5px solid #747775;
+      border-radius: 6px;
+      padding: 9px 11px;
+      position: relative;
+      background: #ffffff;
+      margin-bottom: 11px;
+    }
+
+    .ga-field.focused {
+      border-color: var(--g-blue);
+      border-width: 2px;
+    }
+
+    .ga-label {
+      position: absolute;
+      top: -8px;
+      left: 9px;
+      background: #ffffff;
+      padding: 0 4px;
+      font-size: 10.5px;
+      color: #444746;
+      font-weight: 600;
+    }
+    .ga-field.focused .ga-label {
+      color: var(--g-blue);
+    }
+
+    .ga-val {
+      font-size: 13px;
+      color: #1f1f1f;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ga-row-3 {
+      display: grid;
+      grid-template-columns: 58px 1fr 78px;
+      gap: 7px;
+    }
+
+    .ga-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 8px;
+    }
+
+    .ga-link-btn {
+      color: var(--g-blue);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 999px;
+    }
+
+    .ga-primary-btn {
+      background: var(--g-blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Dropdown Menu on Create Account */
+    .ga-menu-popup {
+      background: #f0f4f9;
+      border: 1px solid #c4c7c5;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      padding: 5px 0;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    .ga-menu-item {
+      padding: 7px 12px;
+      color: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ga-menu-item.selected {
+      background: #d3e3fd;
+      color: #041e49;
+      font-weight: 700;
+    }
+
+    /* Radio Option List */
+    .ga-radio-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #e8eaed;
+      font-size: 12.5px;
+      color: #1f1f1f;
+    }
+
+    .ga-radio-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #444746;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ga-radio-circle.checked {
+      border-color: var(--g-blue);
+    }
+    .ga-radio-circle.checked::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--g-blue);
+    }
+
+    /* =====================================================
+       REALISTIC DESKTOP BROWSER GOOGLE SIGNUP UI
+       ===================================================== */
+    .browser-frame {
+      width: 100%;
+      max-width: 640px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #94a3b8;
+      box-shadow: var(--shadow-device);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      background: #dee1e6;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .browser-dots span:nth-child(1) { background: #ef4444; }
+    .browser-dots span:nth-child(2) { background: #f59e0b; }
+    .browser-dots span:nth-child(3) { background: #22c55e; }
+
+    .browser-url {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11.5px;
+      color: #3c4043;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-ga-stage {
+      background: #f0f4f9;
+      min-height: 340px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+    }
+
+    .desktop-ga-card {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (min-width: 560px) {
+      .desktop-ga-card {
+        grid-template-columns: 200px 1fr;
+      }
+    }
+
+    .ga-g-circle {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 10px;
+    }
+
+    /* Reference & Converter Cards */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .year-converter-box {
+      background: var(--navy-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .year-input {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      width: 130px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .year-input:focus {
+      outline: 2px solid var(--g-blue-classic);
+      outline-offset: 2px;
+    }
+
+    .year-result-badge {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .template-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .template-table th,
+    .template-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .template-table th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 700;
+      width: 28%;
+    }
+
+    .copy-btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .copy-btn:hover {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+    }
+    .copy-btn.copied {
+      background: var(--g-green-soft);
+      border-color: var(--g-green);
+      color: var(--g-green);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badge">คู่มือปฏิบัติงานสำหรับเจ้าหน้าที่และคณะทำงานประจำศูนย์ฯ (แยกเล่ม)</div>
+          <h1>คู่มือวิธีสมัครบัญชี Gmail (ฉบับจำลองหน้าจอใช้งานจริง)</h1>
+          <p class="hero-sub">
+            สำหรับ <strong>ศูนย์ไกล่เกลี่ยข้อพิพาทภาคประชาชน</strong> เพื่อใช้สร้างอีเมลกลางประจำศูนย์ฯ สำหรับนำไปปักหมุดแผนที่ Google Maps รับ–ส่งเอกสารราชการ เก็บไฟล์ใน Google Drive ฟรี 15 GB และส่งมอบต่อให้คณะทำงานชุดถัดไปได้อย่างเป็นระบบ
+          </p>
+        </div>
+        <div class="hero-links">
+          <a class="hero-link-btn" href="https://workspace.google.com/intl/th/gmail/" target="_blank" rel="noopener">
+            เปิดหน้าหลัก Gmail ↗
+          </a>
+          <a class="hero-link-btn" href="https://support.google.com/mail/answer/56256?hl=th" target="_blank" rel="noopener">
+            ศูนย์ช่วยเหลือ Gmail ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Preparation Checklist -->
+      <div class="prep-strip" aria-label="สิ่งที่ต้องเตรียมก่อนเริ่มสมัคร Gmail">
+        <div class="prep-item">
+          <span class="prep-num">1</span>
+          <div><strong>วันเดือนปีเกิดเป็น “ปี ค.ศ.”:</strong> ระบบ Google ใช้ปี ค.ศ. เท่านั้น ให้นำปี พ.ศ. ลบด้วย <strong>543</strong> เตรียมไว้ก่อน (เช่น เกิด พ.ศ. 2518 = ค.ศ. 1975)</div>
+        </div>
+        <div class="prep-item">
+          <span class="prep-num">2</span>
+          <div><strong>ชื่ออีเมลภาษาอังกฤษ &amp; รหัสผ่าน:</strong> เตรียมชื่ออีเมลผูกกับรหัสศูนย์ฯ (เช่น <code>skc.bkk0102xx</code> ตัวอย่าง) และรหัสผ่านอย่างน้อย 8 ตัวอักษร</div>
+        </div>
+        <div class="prep-item">
+          <span class="prep-num">3</span>
+          <div><strong>โทรศัพท์มือถือที่เปิดรับ SMS ได้:</strong> ใช้สำหรับรับรหัสยืนยันตัวตน 6 หลัก (OTP) และผูกไว้กู้คืนบัญชีกรณีลืมรหัสผ่าน</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <div class="container">
+
+      <!-- Mode Switcher -->
+      <nav class="nav-panel" aria-label="เลือกอุปกรณ์ที่ใช้สมัคร Gmail">
+        <div class="tab-list" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="sec-mobile">
+            📱 วิธีสมัครผ่านมือถือ (Android / iOS)
+            <span class="tab-tag">แนะนำ 6 ขั้นตอน</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="sec-desktop">
+            💻 วิธีสมัครผ่านคอมพิวเตอร์ (เว็บเบราว์เซอร์)
+            <span class="tab-tag">5 ขั้นตอน</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="sec-helper">
+            📋 ตัวช่วยแปลงปี ค.ศ., ตั้งชื่ออีเมลศูนย์ฯ &amp; แก้ปัญหา
+          </button>
+        </div>
+        <div class="sample-notice">
+          ข้อมูลชื่อ อีเมล และเบอร์โทรในภาพหน้าจอเป็นข้อมูลตัวอย่างสำหรับสาธิต
+        </div>
+      </nav>
+
+      <!-- ===============================================================
+           SECTION 1: MOBILE GMAIL SIGN-UP (6 REALISTIC PHONE SCREENS)
+           =============================================================== -->
+      <section id="sec-mobile" class="guide-section active" aria-label="วิธีสมัคร Gmail ผ่านมือถือ">
+
+        <div class="critical-tip">
+          <div>💡</div>
+          <div>
+            <strong>มีอีเมลส่วนตัวในมือถืออยู่แล้ว สมัครเพิ่มได้ไหม?</strong> สมัครเพิ่มได้ทันทีโดยไม่ต้องลบอีเมลส่วนตัวเดิมออกครับ เพียงแตะที่ <strong>รูปวงกลมโปรไฟล์มุมขวาบน</strong> ในแอป Gmail หรือ Google Maps แล้วกด <strong>“เพิ่มบัญชีอื่น”</strong> ตามขั้นตอนที่ 1 ด้านล่างนี้
+          </div>
+        </div>
+
+        <div class="step-jump-bar" aria-label="ข้ามไปยังขั้นตอนมือถือ">
+          <button type="button" class="step-chip" data-jump="m-step-1">ขั้นที่ 1: เพิ่มบัญชีอื่น</button>
+          <button type="button" class="step-chip" data-jump="m-step-2">ขั้นที่ 2: กดสร้างบัญชี</button>
+          <button type="button" class="step-chip" data-jump="m-step-3">ขั้นที่ 3: ชื่อ &amp; ปีเกิด ค.ศ.</button>
+          <button type="button" class="step-chip" data-jump="m-step-4">ขั้นที่ 4: ตั้งชื่ออีเมลศูนย์ฯ</button>
+          <button type="button" class="step-chip" data-jump="m-step-5">ขั้นที่ 5: รหัสผ่าน &amp; OTP</button>
+          <button type="button" class="step-chip" data-jump="m-step-6">ขั้นที่ 6: กดฉันยอมรับ</button>
+        </div>
+
+        <div class="steps-stack">
+
+          <!-- MOBILE STEP 1 -->
+          <article id="m-step-1" class="step-card">
+            <div class="step-grid">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 1 / 6</span>
+                    <span class="step-screen-label">หน้าจอแอป Gmail หรือ Google Maps บนมือถือ</span>
+                  </div>
+                  <h2 class="step-title">เปิดแอป Gmail แตะวงกลมมุมขวาบน แล้วเลือก “เพิ่มบัญชีอื่น” &rarr; “Google”</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">1</span>
+                      <div>เปิดแอป <strong>Gmail</strong> บนโทรศัพท์มือถือ (หากเครื่องใดยังไม่มีอีเมลเลย ระบบจะเด้งเข้าหน้าลงชื่อเข้าใช้โดยอัตโนมัติ ให้ข้ามไปดูขั้นตอนที่ 2 ได้เลย) กรณีมีอีเมลเดิมอยู่แล้ว ให้แตะ <strong>ไอคอนโปรไฟล์มุมขวาบน</strong></div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">2</span>
+                      <div>แตะเมนู <span class="ui-chip">👤+ เพิ่มบัญชีอื่น</span> (Add another account) แล้วเลือกผู้ให้บริการเป็น <span class="ui-chip">Google</span></div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="step-note">
+                  <strong>หมายเหตุ:</strong> หากโทรศัพท์ถามรหัสปลดล็อกหน้าจอ (PIN / สแกนนิ้ว / สแกนใบหน้าของเครื่อง) ให้ปลดล็อกตามปกติเพื่อยืนยันว่าเป็นเจ้าของเครื่อง
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="phone-frame">
+                  <div class="phone-screen">
+                    <div class="phone-statusbar">
+                      <span>09:10</span>
+                      <div class="phone-notch"></div>
+                      <div class="status-icons"><span>5G</span><span>100%</span></div>
+                    </div>
+
+                    <div style="padding:12px 14px; background:#f6f8fc; flex:1; display:flex; flex-direction:column; gap:10px;">
+                      <!-- Gmail Search Top Bar -->
+                      <div style="background:#eaf1fb; border-radius:999px; padding:7px 12px; display:flex; align-items:center; justify-content:space-between; font-size:12.5px; color:#444746;">
+                        <span>☰ ค้นหาในอีเมล</span>
+                        <span class="screen-hotspot" data-goto="m-step-2" style="width:28px; height:28px; border-radius:50%; background:#1a73e8; color:#ffffff; font-weight:700; display:inline-flex; align-items:center; justify-content:center; position:relative;">
+                          ส
+                          <span class="hotspot-badge" style="top:-10px; right:-10px;">1</span>
+                        </span>
+                      </div>
+
+                      <!-- Account Switcher Card -->
+                      <div style="background:#ffffff; border-radius:16px; padding:14px; box-shadow:0 4px 16px rgba(0,0,0,0.12); border:1px solid #dadce0;">
+                        <div style="text-align:center; font-weight:700; font-size:13px; color:#444746; margin-bottom:8px;">Google</div>
+                        <div style="display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid #e8eaed;">
+                          <span style="width:32px; height:32px; border-radius:50%; background:#1a73e8; color:#ffffff; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;">ส</span>
+                          <div style="font-size:11.5px;">
+                            <div style="font-weight:700;">สมชาย ใจดี <span class="sample-inline-pill">ตัวอย่างบัญชีเดิม</span></div>
+                            <div style="color:#5f6368;">somchai.sample@gmail.com</div>
+                          </div>
+                        </div>
+
+                        <div class="screen-hotspot hotspot-outline" data-goto="m-step-2" style="padding:10px 8px; margin-top:6px; display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; color:#b91c1c;">
+                          <span class="hotspot-badge" style="top:-10px; right:-8px;">2</span>
+                          <span>👤+</span>
+                          <span>เพิ่มบัญชีอื่น</span>
+                        </div>
+                      </div>
+
+                      <!-- Choose Google Provider Box -->
+                      <div style="background:#ffffff; border-radius:12px; padding:12px; border:1px solid #dadce0;">
+                        <div style="font-size:12px; font-weight:700; color:#1f1f1f; margin-bottom:6px;">ตั้งค่าอีเมล — เลือกบริการ:</div>
+                        <div class="screen-hotspot" data-goto="m-step-2" style="display:flex; align-items:center; justify-content:space-between; padding:7px 10px; background:#e8f0fe; border-radius:8px; font-weight:700; font-size:13px; color:#0b57d0;">
+                          <span><strong style="color:#4285f4;">G</strong> Google (สำหรับสมัคร Gmail)</span>
+                          <span>→</span>
+                        </div>
+                        <div style="font-size:11.5px; color:#5f6368; padding:6px 10px 0;">Outlook, Hotmail และ Live</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">คลิกที่ปุ่มหมายเลขสีแดงบนหน้าจอเพื่อเลื่อนดูขั้นตอนถัดไป</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- MOBILE STEP 2 -->
+          <article id="m-step-2" class="step-card">
+            <div class="step-grid">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 2 / 6</span>
+                    <span class="step-screen-label">หน้าจอ “ลงชื่อเข้าใช้” ของ Google</span>
+                  </div>
+                  <h2 class="step-title">แตะปุ่ม “สร้างบัญชี” ด้านล่างซ้าย แล้วเลือก “สำหรับการใช้งานส่วนตัวของฉัน”</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">3</span>
+                      <div>ในหน้าลงชื่อเข้าใช้ <strong>ไม่ต้องพิมพ์อะไรในช่องอีเมลด้านบน</strong> (เพราะเรากำลังสร้างอีเมลใหม่) ให้มองลงมาด้านล่างซ้ายแล้วแตะคำว่า <span class="ui-chip">สร้างบัญชี</span> (Create account)</div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">4</span>
+                      <div>จะมีตัวเลือกเด้งขึ้นมา 3 ข้อ ให้แตะเลือกข้อแรก <span class="ui-chip">สำหรับการใช้งานส่วนตัวของฉัน</span> (For my personal use)</div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="step-note">
+                  <strong>ทำไมจึงเลือก “สำหรับการใช้งานส่วนตัวของฉัน”?</strong> เพราะสามารถใช้งาน Gmail, Google Drive และนำไปปักหมุดสถานที่ศูนย์ฯ บน Google Maps ได้ครบถ้วนฟรีตลอดชีพ โดยไม่สับสนกับแพ็กเกจองค์กรแบบมีค่าบริการรายเดือน
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="phone-frame">
+                  <div class="phone-screen">
+                    <div class="phone-statusbar">
+                      <span>09:11</span>
+                      <div class="phone-notch"></div>
+                      <div class="status-icons"><span>5G</span><span>100%</span></div>
+                    </div>
+
+                    <div class="ga-body">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading">ลงชื่อเข้าใช้</h3>
+                        <p class="ga-subtitle">ใช้บัญชี Google ของคุณ</p>
+
+                        <div class="ga-field" style="opacity:0.65;">
+                          <div class="ga-val" style="color:#5f6368;">อีเมลหรือโทรศัพท์ (เว้นว่างไว้)</div>
+                        </div>
+                        <div style="font-size:11.5px; color:#0b57d0; font-weight:600; margin-bottom:14px;">หากลืมอีเมล</div>
+
+                        <!-- Create account link + popup -->
+                        <div style="margin-top:8px;">
+                          <span class="ga-link-btn screen-hotspot hotspot-outline" data-goto="m-step-3" style="display:inline-block; position:relative;">
+                            สร้างบัญชี
+                            <span class="hotspot-badge" style="top:-12px; right:-14px;">3</span>
+                          </span>
+
+                          <div class="ga-menu-popup">
+                            <div class="ga-menu-item selected screen-hotspot hotspot-outline" data-goto="m-step-3" style="position:relative;">
+                              <span>สำหรับการใช้งานส่วนตัวของฉัน</span>
+                              <span>✓</span>
+                              <span class="hotspot-badge" style="top:-8px; right:-10px;">4</span>
+                            </div>
+                            <div class="ga-menu-item">สำหรับบุตรหลานของฉัน</div>
+                            <div class="ga-menu-item">สำหรับงานหรือธุรกิจของฉัน</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ga-footer-actions">
+                        <span></span>
+                        <span class="ga-primary-btn" style="opacity:0.5;">ถัดไป</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอกด “สร้างบัญชี” และเลือก “สำหรับการใช้งานส่วนตัวของฉัน”</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- MOBILE STEP 3 -->
+          <article id="m-step-3" class="step-card">
+            <div class="step-grid">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 3 / 6</span>
+                    <span class="step-screen-label">หน้าจอชื่อ–นามสกุล และข้อมูลพื้นฐาน (วันเกิด)</span>
+                  </div>
+                  <h2 class="step-title">กรอกชื่อ–นามสกุล และใส่วันเดือนปีเกิดเป็น “ปี ค.ศ.” เท่านั้น</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">5</span>
+                      <div>กรอก <strong>ชื่อ</strong> และ <strong>นามสกุล</strong> (ใช้ภาษาไทยหรือภาษาอังกฤษก็ได้) เช่น ระบุชื่อผู้รับผิดชอบบัญชี หรือระบุชื่อย่อศูนย์ฯ เช่น <em>ชื่อ: ศูนย์ไกล่เกลี่ย / นามสกุล: แขวงทุ่งสองห้อง</em> แล้วแตะ <strong>ถัดไป</strong></div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">6</span>
+                      <div>ในหน้าข้อมูลพื้นฐาน ให้กรอกวัน เดือน และช่อง <strong>ปีเกิด ต้องกรอกเป็นปี ค.ศ. เท่านั้น</strong> (นำปี พ.ศ. เกิดของผู้ดูแลบัญชี ลบด้วย <strong>543</strong> เช่น พ.ศ. 2518 &rarr; กรอก <code>1975</code>) และเลือก <strong>เพศ</strong> (เลือก <em>ไม่ระบุ</em> ได้) แล้วกด <span class="ui-chip">ถัดไป</span></div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="step-note">
+                  <strong>จุดที่มักติดขัดบ่อยที่สุด:</strong> ห้ามเผลอพิมพ์ปี พ.ศ. (เช่น 2518) ลงในช่องปีเด็ดขาด เพราะระบบจะมองว่าเป็นปีในอนาคตและแจ้งเตือนสีแดงไม่ให้ไปหน้าถัดไป (หากไม่แน่ใจ กดใช้ตัวช่วยคำนวณปี ค.ศ. ได้ในแท็บที่ 3 ครับ)
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="phone-frame">
+                  <div class="phone-screen">
+                    <div class="phone-statusbar">
+                      <span>09:13</span>
+                      <div class="phone-notch"></div>
+                      <div class="status-icons"><span>5G</span><span>99%</span></div>
+                    </div>
+
+                    <div class="ga-body">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:18px;">สร้างบัญชี &amp; ข้อมูลพื้นฐาน</h3>
+                        <p class="ga-subtitle">ป้อนชื่อและวันเกิดของผู้ดูแลบัญชี</p>
+
+                        <!-- Name Fields -->
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; position:relative;" class="screen-hotspot" data-goto="m-step-4">
+                          <span class="hotspot-badge" style="top:-12px; right:-8px;">5</span>
+                          <div class="ga-field focused">
+                            <span class="ga-label">ชื่อ</span>
+                            <div class="ga-val" style="font-size:12px;">ศูนย์ไกล่เกลี่ย</div>
+                          </div>
+                          <div class="ga-field">
+                            <span class="ga-label">นามสกุล (ไม่บังคับ)</span>
+                            <div class="ga-val" style="font-size:12px;">แขวงทุ่งสองห้อง</div>
+                          </div>
+                        </div>
+                        <div style="margin:-6px 0 10px;"><span class="sample-inline-pill">ข้อมูลตัวอย่างสำหรับสาธิต</span></div>
+
+                        <!-- Birthday Row (AD Year Highlighted) -->
+                        <div style="font-size:11.5px; font-weight:700; color:#1f1f1f; margin-bottom:6px;">วันเดือนปีเกิด (ช่องปีใส่ ค.ศ. = พ.ศ. - 543)</div>
+                        <div class="ga-row-3">
+                          <div class="ga-field">
+                            <span class="ga-label">วัน</span>
+                            <div class="ga-val">15</div>
+                          </div>
+                          <div class="ga-field">
+                            <span class="ga-label">เดือน</span>
+                            <div class="ga-val">มิถุนายน ▾</div>
+                          </div>
+                          <div class="ga-field focused screen-hotspot hotspot-outline" data-goto="m-step-4">
+                            <span class="hotspot-badge" style="top:-12px; right:-10px;">6</span>
+                            <span class="ga-label" style="color:#b91c1c;">ปี (ค.ศ.)</span>
+                            <div class="ga-val" style="color:#b91c1c; font-weight:700;">1975</div>
+                          </div>
+                        </div>
+
+                        <div class="ga-field" style="margin-top:2px;">
+                          <span class="ga-label">เพศ</span>
+                          <div class="ga-val"><span>ไม่ระบุ</span><span>▾</span></div>
+                        </div>
+                      </div>
+
+                      <div class="ga-footer-actions">
+                        <span></span>
+                        <span class="ga-primary-btn screen-hotspot" data-goto="m-step-4">ถัดไป</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอกรอกชื่อและวันเดือนปีเกิด โดยระบุช่องปีเป็น ค.ศ. (เช่น 1975)</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- MOBILE STEP 4 -->
+          <article id="m-step-4" class="step-card">
+            <div class="step-grid">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 4 / 6</span>
+                    <span class="step-screen-label">หน้าจอ “เลือกที่อยู่ Gmail ของคุณ”</span>
+                  </div>
+                  <h2 class="step-title">แตะ “สร้างที่อยู่ Gmail ของคุณเอง” แล้วตั้งชื่ออีเมลผูกกับเลขรหัสศูนย์ฯ</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">7</span>
+                      <div>ระบบอาจแสดงชื่ออีเมลสุ่มมาให้ 2 บรรทัดแรก แนะนำให้แตะตัวเลือกที่ 3 <span class="ui-chip">สร้างที่อยู่ Gmail ของคุณเอง</span> เพื่อตั้งชื่ออีเมลของศูนย์ฯ ให้จำง่ายและเป็นทางการ</div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">8</span>
+                      <div>พิมพ์เฉพาะส่วนหน้าเครื่องหมาย <code>@gmail.com</code> โดยใช้ <strong>ตัวอักษรภาษาอังกฤษพิมพ์เล็ก (a–z), ตัวเลข (0–9) และจุด (.) เท่านั้น</strong> เช่น แปลงจากรหัสศูนย์ฯ <em>ศกช.กท 0102XX</em> เป็น <code>skc.bkk0102xx</code> (ห้ามเว้นวรรค ห้ามใส่ขีดกลางหรือวงเล็บ) แล้วกด <span class="ui-chip">ถัดไป</span></div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="step-note">
+                  <strong>หากขึ้นตัวอักษรสีแดงว่า “ชื่อผู้ใช้นี้มีผู้อื่นใช้แล้ว”:</strong> ให้เติมจุดหรือตัวเลขรหัสพื้นที่ต่อท้ายเล็กน้อยจนกว่าจะกด “ถัดไป” ผ่าน และจดชื่ออีเมลที่ได้ไว้ทันที
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="phone-frame">
+                  <div class="phone-screen">
+                    <div class="phone-statusbar">
+                      <span>09:15</span>
+                      <div class="phone-notch"></div>
+                      <div class="status-icons"><span>5G</span><span>99%</span></div>
+                    </div>
+
+                    <div class="ga-body">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:18px;">เลือกที่อยู่ Gmail ของคุณ</h3>
+                        <p class="ga-subtitle">เลือกที่อยู่ Gmail หรือสร้างที่อยู่ของคุณเอง</p>
+
+                        <div class="ga-radio-row" style="opacity:0.7;">
+                          <span class="ga-radio-circle"></span>
+                          <span>sunklaiklia991@gmail.com</span>
+                        </div>
+
+                        <div class="ga-radio-row screen-hotspot" data-goto="m-step-5" style="position:relative; font-weight:700; color:#0b57d0;">
+                          <span class="ga-radio-circle checked"></span>
+                          <span>สร้างที่อยู่ Gmail ของคุณเอง</span>
+                          <span class="hotspot-badge" style="top:2px; right:4px;">7</span>
+                        </div>
+
+                        <div class="ga-field focused screen-hotspot hotspot-outline" data-goto="m-step-5" style="margin-top:12px;">
+                          <span class="hotspot-badge" style="top:-12px; right:-8px;">8</span>
+                          <span class="ga-label">สร้างที่อยู่ Gmail</span>
+                          <div class="ga-val">
+                            <span style="font-weight:700;">skc.bkk0102xx</span>
+                            <span style="color:#5f6368;">@gmail.com</span>
+                          </div>
+                        </div>
+
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:10.5px; color:#5f6368;">
+                          <span>คุณสามารถใช้ตัวอักษร ตัวเลข และจุดได้</span>
+                          <span class="sample-inline-pill">ตัวอย่าง</span>
+                        </div>
+                      </div>
+
+                      <div class="ga-footer-actions">
+                        <span></span>
+                        <span class="ga-primary-btn screen-hotspot" data-goto="m-step-5">ถัดไป</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอตั้งชื่ออีเมลภาษาอังกฤษผูกกับรหัสศูนย์ฯ</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- MOBILE STEP 5 -->
+          <article id="m-step-5" class="step-card">
+            <div class="step-grid">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 5 / 6</span>
+                    <span class="step-screen-label">ตั้งรหัสผ่าน และยืนยันรหัส OTP ทาง SMS</span>
+                  </div>
+                  <h2 class="step-title">ตั้งรหัสผ่านอย่างน้อย 8 ตัว ติ๊ก “แสดงรหัสผ่าน” เพื่อตรวจทาน และยืนยันรหัส SMS</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">9</span>
+                      <div>ตั้ง <strong>รหัสผ่าน</strong> ความยาวอย่างน้อย <strong>8 ตัวอักษรขึ้นไป</strong> โดยผสมตัวอักษรภาษาอังกฤษ ตัวเลข และสัญลักษณ์ (เช่น <code>Skc@0102xx</code> <em>ตัวอย่าง</em>) พิมพ์ให้ตรงกันทั้ง 2 ช่อง</div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">10</span>
+                      <div>แนะนำให้แตะเครื่องหมายถูกหน้าคำว่า <span class="ui-chip">☑ แสดงรหัสผ่าน</span> เพื่อมองเห็นตัวอักษรที่พิมพ์จริง ป้องกันการพิมพ์ผิดหรือคีย์บอร์ดค้างภาษาไทย และ <strong>จดรหัสผ่านลงสมุดทะเบียนของศูนย์ฯ ทันที</strong></div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">11</span>
+                      <div>เมื่อกดถัดไป ระบบจะขอ <strong>หมายเลขโทรศัพท์มือถือ</strong> เพื่อส่งรหัสยืนยัน 6 หลักทางข้อความ SMS (เช่น <code>G-482915</code>) ให้นำตัวเลข 6 หลักมากรอกแล้วกดยืนยัน</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="phone-frame">
+                  <div class="phone-screen">
+                    <div class="phone-statusbar">
+                      <span>09:17</span>
+                      <div class="phone-notch"></div>
+                      <div class="status-icons"><span>5G</span><span>98%</span></div>
+                    </div>
+
+                    <div class="ga-body">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:17.5px;">สร้างรหัสผ่าน &amp; ยืนยันเบอร์โทร</h3>
+                        <p class="ga-subtitle" style="margin-bottom:10px;">ใช้อักขระ 8 ตัวขึ้นไปที่มีทั้งตัวอักษร ตัวเลข และสัญลักษณ์</p>
+
+                        <div class="ga-field focused screen-hotspot" data-goto="m-step-6">
+                          <span class="hotspot-badge" style="top:-12px; right:-8px;">9</span>
+                          <span class="ga-label">รหัสผ่าน &amp; ยืนยันรหัสผ่าน</span>
+                          <div class="ga-val">
+                            <span>Skc@0102xx</span>
+                            <span class="sample-inline-pill">ตัวอย่าง</span>
+                          </div>
+                        </div>
+
+                        <div class="screen-hotspot hotspot-outline" data-goto="m-step-6" style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#b91c1c; padding:3px 8px; margin-bottom:12px; position:relative;">
+                          <span>☑ แสดงรหัสผ่าน (แนะนำให้ติ๊กตรวจดูตัวสะกด)</span>
+                          <span class="hotspot-badge" style="top:-12px; right:-12px;">10</span>
+                        </div>
+
+                        <!-- SMS OTP Subbox -->
+                        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; position:relative;">
+                          <span class="hotspot-badge" style="top:-10px; right:8px;">11</span>
+                          <div style="font-size:11.5px; font-weight:700; color:#1f1f1f; margin-bottom:6px;">🇹🇭 ยืนยันรหัส SMS 6 หลัก (ส่งไปที่ 08X-XXX-XXXX)</div>
+                          <div class="ga-field" style="margin-bottom:0; padding:6px 10px;">
+                            <div class="ga-val" style="justify-content:flex-start; gap:8px;">
+                              <strong style="color:#5f6368;">G –</strong>
+                              <span style="letter-spacing:3px; font-weight:700; color:#0b57d0;">482915</span>
+                              <span class="sample-inline-pill">รหัส OTP ตัวอย่าง</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ga-footer-actions">
+                        <span></span>
+                        <span class="ga-primary-btn screen-hotspot" data-goto="m-step-6">ถัดไป</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอตั้งรหัสผ่าน ติ๊กแสดงรหัสผ่าน และกรอกรหัส OTP 6 หลักจาก SMS</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- MOBILE STEP 6 -->
+          <article id="m-step-6" class="step-card">
+            <div class="step-grid">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 6 / 6</span>
+                    <span class="step-screen-label">ตรวจสอบบัญชี และกดยอมรับข้อกำหนด</span>
+                  </div>
+                  <h2 class="step-title">ตรวจเช็กชื่ออีเมล เลื่อนลงด้านล่างสุด แล้วแตะ “ฉันยอมรับ” เสร็จสมบูรณ์</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">12</span>
+                      <div>หน้าจอจะสรุปชื่อบัญชีและที่อยู่อีเมล Gmail ใหม่ที่เพิ่งสร้างเสร็จ (แนะนำให้ถ่ายรูปหน้าจอนี้เก็บไว้เป็นหลักฐานประจำศูนย์ฯ 1 ภาพ) แล้วแตะ <strong>ถัดไป</strong></div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">13</span>
+                      <div>ในหน้า <strong>ความเป็นส่วนตัวและข้อกำหนด</strong> ให้ใช้นิ้วเลื่อนอ่านลงมาจนสุดด้านล่าง แล้วแตะปุ่มสีน้ำเงิน <span class="ui-chip">ฉันยอมรับ</span> (I agree) บัญชี Gmail ของศูนย์ฯ ก็พร้อมนำไปใช้ปักหมุด Google Maps ต่อได้ทันที!</div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="step-note">
+                  <strong>พร้อมใช้งานต่อทันที:</strong> เมื่อสมัครเสร็จแล้ว บัญชีนี้จะซิงก์เข้ากับแอป <strong>Google Maps</strong> บนมือถือเครื่องเดียวกันโดยอัตโนมัติ สามารถเปิดแอป Google Maps เพื่อเริ่มปักหมุดศูนย์ไกล่เกลี่ยข้อพิพาทภาคประชาชนต่อได้เลยครับ
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="phone-frame">
+                  <div class="phone-screen">
+                    <div class="phone-statusbar">
+                      <span>09:19</span>
+                      <div class="phone-notch"></div>
+                      <div class="status-icons"><span>5G</span><span>98%</span></div>
+                    </div>
+
+                    <div class="ga-body">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:17.5px;">ตรวจสอบข้อมูลบัญชีของคุณ</h3>
+                        <p class="ga-subtitle">คุณใช้ที่อยู่อีเมลนี้ลงชื่อเข้าใช้ในภายหลังได้</p>
+
+                        <!-- Account Summary Box -->
+                        <div style="background:#f0f4f9; border-radius:12px; padding:12px; display:flex; align-items:center; gap:10px; margin-bottom:14px; position:relative;">
+                          <span class="hotspot-badge" style="top:-10px; right:8px;">12</span>
+                          <span style="width:36px; height:36px; border-radius:50%; background:#0b57d0; color:#ffffff; font-weight:700; display:inline-flex; align-items:center; justify-content:center;">ศ</span>
+                          <div style="font-size:12px;">
+                            <div style="font-weight:700; color:#1f1f1f;">ศูนย์ไกล่เกลี่ย แขวงทุ่งสองห้อง</div>
+                            <div style="color:#0b57d0; font-weight:700;">skc.bkk0102xx@gmail.com</div>
+                            <span class="sample-inline-pill">ตัวอย่าง</span>
+                          </div>
+                        </div>
+
+                        <!-- Privacy & Terms Box -->
+                        <div style="border:1px solid #dadce0; border-radius:10px; padding:10px; background:#ffffff; font-size:11.5px; color:#444746;">
+                          <div style="font-weight:700; color:#1f1f1f; margin-bottom:4px;">ความเป็นส่วนตัวและข้อกำหนด</div>
+                          <div>ในการสร้างบัญชี Google คุณต้องยอมรับข้อกำหนดในการให้บริการ กรุณาเลื่อนลงด้านล่างสุดเพื่อกดยอมรับและเริ่มใช้งาน Gmail และบริการแผนที่...</div>
+                        </div>
+                      </div>
+
+                      <div class="ga-footer-actions">
+                        <span class="ga-link-btn" style="color:#5f6368;">ตัวเลือกเพิ่มเติม</span>
+                        <span class="ga-primary-btn hotspot-outline" style="position:relative;">
+                          <span class="hotspot-badge" style="top:-12px; right:-10px;">13</span>
+                          ฉันยอมรับ
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอสรุปชื่ออีเมลใหม่และปุ่มกด “ฉันยอมรับ” ขั้นตอนสุดท้าย</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 2: DESKTOP GMAIL SIGN-UP (5 REALISTIC BROWSER SCREENS)
+           =============================================================== -->
+      <section id="sec-desktop" class="guide-section" aria-label="วิธีสมัคร Gmail ผ่านคอมพิวเตอร์">
+
+        <div class="critical-tip">
+          <div>💻</div>
+          <div>
+            <strong>ข้อควรทราบเมื่อสมัครบนคอมพิวเตอร์:</strong> หากเบราว์เซอร์เปิดค้างอีเมลของผู้อื่นอยู่ ให้คลิกรูปโปรไฟล์มุมขวาบนแล้วเลือก <strong>“เพิ่มบัญชีอื่น” (Add another account)</strong> หรือเปิดหน้าเว็บ Gmail เพื่อกดปุ่ม <strong>“สร้างบัญชี”</strong> ได้ทันทีโดยยังคงต้องเตรียมโทรศัพท์มือถือไว้ข้างตัวเพื่อรับรหัส SMS 6 หลักครับ
+          </div>
+        </div>
+
+        <div class="step-jump-bar" aria-label="ข้ามไปยังขั้นตอนคอมพิวเตอร์">
+          <button type="button" class="step-chip" data-jump="d-step-1">ขั้นที่ 1: เปิดเว็บ &amp; สร้างบัญชี</button>
+          <button type="button" class="step-chip" data-jump="d-step-2">ขั้นที่ 2: ชื่อ &amp; ปีเกิด ค.ศ.</button>
+          <button type="button" class="step-chip" data-jump="d-step-3">ขั้นที่ 3: ตั้งชื่อเมล &amp; รหัสผ่าน</button>
+          <button type="button" class="step-chip" data-jump="d-step-4">ขั้นที่ 4: ยืนยัน SMS (OTP)</button>
+          <button type="button" class="step-chip" data-jump="d-step-5">ขั้นที่ 5: กดฉันยอมรับ</button>
+        </div>
+
+        <div class="steps-stack">
+
+          <!-- DESKTOP STEP 1 -->
+          <article id="d-step-1" class="step-card">
+            <div class="step-grid desktop-layout">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 1 / 5</span>
+                    <span class="step-screen-label">เว็บเบราว์เซอร์บนคอมพิวเตอร์</span>
+                  </div>
+                  <h2 class="step-title">เข้าหน้าเว็บหลักของ Gmail คลิก “สร้างบัญชี” &rarr; “สำหรับการใช้งานส่วนตัวของฉัน”</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">1</span>
+                      <div>เปิดเบราว์เซอร์ Chrome หรือ Edge เข้าไปที่ <a href="https://workspace.google.com/intl/th/gmail/" target="_blank" rel="noopener"><strong>หน้าหลัก Gmail ภาษาไทย</strong></a> แล้วคลิกปุ่ม <span class="ui-chip">สร้างบัญชี</span> (Create an account)</div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">2</span>
+                      <div>คลิกเลือกตัวเลือกแรก <span class="ui-chip">สำหรับการใช้งานส่วนตัวของฉัน</span> (หากหน้าจอแสดงเป็นภาษาอังกฤษสามารถเปลี่ยนเป็นภาษาไทยได้ที่เมนูมุมซ้ายล่างของกรอบสีขาว)</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="browser-frame">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">🔒 (link removed)</div>
+                  </div>
+                  <div class="desktop-ga-stage">
+                    <div class="desktop-ga-card">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:21px;">ลงชื่อเข้าใช้</h3>
+                        <p class="ga-subtitle">ไปยัง Gmail</p>
+                      </div>
+                      <div>
+                        <div class="ga-field" style="opacity:0.6;">
+                          <div class="ga-val" style="color:#5f6368;">อีเมลหรือโทรศัพท์</div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:12px;">
+                          <div>
+                            <span class="ga-link-btn screen-hotspot hotspot-outline" data-goto="d-step-2" style="position:relative; display:inline-block;">
+                              สร้างบัญชี
+                              <span class="hotspot-badge" style="top:-12px; right:-12px;">1</span>
+                            </span>
+                            <div class="ga-menu-popup" style="width:215px;">
+                              <div class="ga-menu-item selected screen-hotspot hotspot-outline" data-goto="d-step-2" style="position:relative;">
+                                <span>สำหรับการใช้งานส่วนตัวของฉัน</span>
+                                <span class="hotspot-badge" style="top:-8px; right:-10px;">2</span>
+                              </div>
+                              <div class="ga-menu-item">สำหรับบุตรหลานของฉัน</div>
+                              <div class="ga-menu-item">สำหรับงานหรือธุรกิจของฉัน</div>
+                            </div>
+                          </div>
+                          <span class="ga-primary-btn" style="opacity:0.45;">ถัดไป</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอคลิก “สร้างบัญชี” บนคอมพิวเตอร์</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DESKTOP STEP 2 -->
+          <article id="d-step-2" class="step-card">
+            <div class="step-grid desktop-layout">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 2 / 5</span>
+                    <span class="step-screen-label">กรอกชื่อและวันเดือนปีเกิด (ค.ศ.)</span>
+                  </div>
+                  <h2 class="step-title">ป้อนชื่อ–นามสกุล และระบุปีเกิดเป็น “ปี ค.ศ.” (พ.ศ. ลบ 543)</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">3</span>
+                      <div>กรอก <strong>ชื่อ</strong> และ <strong>นามสกุล</strong> ของผู้ดูแลบัญชีหรือชื่อศูนย์ฯ แล้วคลิกถัดไป</div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">4</span>
+                      <div>เลือก <strong>วัน เดือน</strong> และพิมพ์ช่อง <strong>ปีเกิดเป็น ค.ศ. 4 หลัก</strong> (เช่น พ.ศ. 2518 ลบ 543 = พิมพ์ <code>1975</code>) เลือกเพศ แล้วคลิกปุ่ม <span class="ui-chip">ถัดไป</span></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="browser-frame">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">🔒 (link removed)</div>
+                  </div>
+                  <div class="desktop-ga-stage">
+                    <div class="desktop-ga-card">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:19px;">สร้างบัญชี Google</h3>
+                        <p class="ga-subtitle">ป้อนชื่อและข้อมูลวันเกิด (ปี ค.ศ.)</p>
+                        <span class="sample-inline-pill">ข้อมูลตัวอย่างสำหรับสาธิต</span>
+                      </div>
+                      <div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; position:relative;">
+                          <span class="hotspot-badge" style="top:-12px; right:-8px;">3</span>
+                          <div class="ga-field focused"><span class="ga-label">ชื่อ</span><div class="ga-val" style="font-size:12px;">ศูนย์ไกล่เกลี่ย</div></div>
+                          <div class="ga-field"><span class="ga-label">นามสกุล</span><div class="ga-val" style="font-size:12px;">แขวงทุ่งสองห้อง</div></div>
+                        </div>
+
+                        <div class="ga-row-3" style="margin-top:4px;">
+                          <div class="ga-field"><span class="ga-label">วัน</span><div class="ga-val">15</div></div>
+                          <div class="ga-field"><span class="ga-label">เดือน</span><div class="ga-val">มิถุนายน ▾</div></div>
+                          <div class="ga-field focused screen-hotspot hotspot-outline" data-goto="d-step-3">
+                            <span class="hotspot-badge" style="top:-12px; right:-8px;">4</span>
+                            <span class="ga-label" style="color:#b91c1c;">ปี (ค.ศ.)</span>
+                            <div class="ga-val" style="color:#b91c1c; font-weight:700;">1975</div>
+                          </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                          <span class="ga-primary-btn screen-hotspot" data-goto="d-step-3">ถัดไป</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอกรอกชื่อและระบุปีเกิดเป็น ค.ศ. บนคอมพิวเตอร์</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DESKTOP STEP 3 -->
+          <article id="d-step-3" class="step-card">
+            <div class="step-grid desktop-layout">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 3 / 5</span>
+                    <span class="step-screen-label">ตั้งชื่อผู้ใช้ Gmail และรหัสผ่าน</span>
+                  </div>
+                  <h2 class="step-title">ตั้งชื่ออีเมลภาษาอังกฤษตามรหัสศูนย์ฯ และตั้งรหัสผ่าน 8 ตัวขึ้นไป</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">5</span>
+                      <div>เลือก <strong>สร้างที่อยู่ Gmail ของคุณเอง</strong> แล้วพิมพ์ชื่ออีเมลภาษาอังกฤษผูกกับรหัสศูนย์ฯ เช่น <code>skc.bkk0102xx</code> (ใช้ได้เฉพาะ a–z, 0–9 และจุด)</div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">6</span>
+                      <div>ตั้ง <strong>รหัสผ่าน</strong> อย่างน้อย 8 ตัวอักษร พิมพ์ซ้ำในช่องยืนยันให้ตรงกัน และติ๊กถูกที่ <span class="ui-chip">☑ แสดงรหัสผ่าน</span> เพื่อตรวจความถูกต้องก่อนกด <strong>ถัดไป</strong></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="browser-frame">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">🔒 (link removed)</div>
+                  </div>
+                  <div class="desktop-ga-stage">
+                    <div class="desktop-ga-card">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:18.5px;">ชื่ออีเมล &amp; รหัสผ่าน</h3>
+                        <p class="ga-subtitle">สร้างชื่อผู้ใช้และรหัสผ่านที่รัดกุม</p>
+                      </div>
+                      <div>
+                        <div class="ga-field focused screen-hotspot hotspot-outline" data-goto="d-step-4">
+                          <span class="hotspot-badge" style="top:-12px; right:-8px;">5</span>
+                          <span class="ga-label">ชื่อผู้ใช้</span>
+                          <div class="ga-val">
+                            <span style="font-weight:700;">skc.bkk0102xx</span>
+                            <span style="color:#5f6368;">@gmail.com</span>
+                          </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; position:relative;">
+                          <span class="hotspot-badge" style="top:-10px; right:-8px;">6</span>
+                          <div class="ga-field"><span class="ga-label">รหัสผ่าน</span><div class="ga-val" style="font-size:12px;">Skc@0102xx</div></div>
+                          <div class="ga-field"><span class="ga-label">ยืนยัน</span><div class="ga-val" style="font-size:12px;">Skc@0102xx</div></div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px;">
+                          <span style="color:#1f1f1f; font-weight:600;">☑ แสดงรหัสผ่าน <span class="sample-inline-pill">ตัวอย่าง</span></span>
+                          <span class="ga-primary-btn screen-hotspot" data-goto="d-step-4">ถัดไป</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอตั้งชื่อผู้ใช้ Gmail และตั้งรหัสผ่านบนคอมพิวเตอร์</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DESKTOP STEP 4 -->
+          <article id="d-step-4" class="step-card">
+            <div class="step-grid desktop-layout">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 4 / 5</span>
+                    <span class="step-screen-label">ยืนยันตัวตนด้วยเบอร์มือถือ &amp; อีเมลสำรอง</span>
+                  </div>
+                  <h2 class="step-title">ป้อนหมายเลขโทรศัพท์มือถือ รับรหัส SMS 6 หลัก และระบุอีเมลสำรอง (ถ้ามี)</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">7</span>
+                      <div>เลือกธงประเทศไทย <strong>🇹🇭 (+66)</strong> แล้วพิมพ์เบอร์โทรศัพท์มือถือของผู้ประสานงานศูนย์ฯ กดถัดไปเพื่อรับรหัส SMS</div>
+                    </li>
+                    <li>
+                      <span class="callout-dot">8</span>
+                      <div>เปิดดูข้อความ SMS ในโทรศัพท์ นำตัวเลข <strong>6 หลัก</strong> หลังตัว G- มากรอกลงในช่องยืนยัน (และในหน้าถัดไปสามารถกรอก <strong>อีเมลสำรอง</strong> ของประธานหรือเลขานุการศูนย์ฯ เพื่อช่วยกู้รหัสผ่านในอนาคต หรือกดข้ามได้)</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="browser-frame">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">🔒 (link removed)</div>
+                  </div>
+                  <div class="desktop-ga-stage">
+                    <div class="desktop-ga-card">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:18.5px;">ยืนยันว่าคุณไม่ใช่โรบอท</h3>
+                        <p class="ga-subtitle">รับรหัสยืนยันทางข้อความ SMS</p>
+                      </div>
+                      <div>
+                        <div class="ga-field focused" style="position:relative;">
+                          <span class="hotspot-badge" style="top:-12px; right:-8px;">7</span>
+                          <span class="ga-label">หมายเลขโทรศัพท์</span>
+                          <div class="ga-val">
+                            <span>🇹🇭 08X-XXX-XXXX</span>
+                            <span class="sample-inline-pill">ตัวอย่าง</span>
+                          </div>
+                        </div>
+
+                        <div class="ga-field screen-hotspot hotspot-outline" data-goto="d-step-5" style="position:relative;">
+                          <span class="hotspot-badge" style="top:-12px; right:-8px;">8</span>
+                          <span class="ga-label">ป้อนรหัสยืนยัน 6 หลัก</span>
+                          <div class="ga-val" style="justify-content:flex-start; gap:8px;">
+                            <strong>G –</strong>
+                            <span style="letter-spacing:3px; font-weight:700; color:#0b57d0;">482915</span>
+                          </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:flex-end;">
+                          <span class="ga-primary-btn screen-hotspot" data-goto="d-step-5">ยืนยัน</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอยืนยันเบอร์โทรศัพท์มือถือด้วยรหัส OTP 6 หลัก</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DESKTOP STEP 5 -->
+          <article id="d-step-5" class="step-card">
+            <div class="step-grid desktop-layout">
+              <div class="step-info">
+                <div>
+                  <div class="step-header">
+                    <span class="step-number-pill">ขั้นตอนที่ 5 / 5</span>
+                    <span class="step-screen-label">ยอมรับข้อกำหนดและเข้าสู่กล่องจดหมาย</span>
+                  </div>
+                  <h2 class="step-title">เลื่อนอ่านข้อกำหนดลงมาด้านล่างสุด แล้วคลิกปุ่ม “ฉันยอมรับ” เสร็จสิ้น</h2>
+                  <ul class="instruction-list">
+                    <li>
+                      <span class="callout-dot">9</span>
+                      <div>ตรวจสอบชื่ออีเมลของศูนย์ฯ อีกครั้ง เลื่อนหน้าต่าง <strong>ความเป็นส่วนตัวและข้อกำหนด</strong> ลงมาด้านล่างสุด แล้วคลิกปุ่มสีน้ำเงิน <span class="ui-chip">ฉันยอมรับ</span> ระบบจะเข้าสู่กล่องจดหมาย Gmail พร้อมใช้งานทันที และสามารถเปิดแท็บ Google Maps เพื่อปักหมุดที่ตั้งศูนย์ฯ ต่อได้เลย</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="screen-stage">
+                <div class="browser-frame">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url">🔒 (link removed)</div>
+                  </div>
+                  <div class="desktop-ga-stage">
+                    <div class="desktop-ga-card">
+                      <div>
+                        <div class="ga-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></div>
+                        <h3 class="ga-heading" style="font-size:18px;">ความเป็นส่วนตัวและข้อกำหนด</h3>
+                        <div style="font-size:12px; color:#0b57d0; font-weight:700; margin-top:4px;">skc.bkk0102xx@gmail.com</div>
+                        <span class="sample-inline-pill">ตัวอย่าง</span>
+                      </div>
+                      <div style="display:flex; flex-direction:column; justify-content:space-between;">
+                        <div style="background:#f8fafc; border:1px solid #dadce0; border-radius:8px; padding:10px; font-size:11.5px; color:#444746; margin-bottom:12px;">
+                          เมื่อคลิก “ฉันยอมรับ” บัญชี Google ของคุณจะพร้อมใช้งานทั้งกล่องจดหมาย Gmail, พื้นที่จัดเก็บเอกสาร Google Drive (15 GB) และการปักหมุดสถานที่บน Google Maps
+                        </div>
+                        <div style="display:flex; justify-content:flex-end; gap:10px; align-items:center;">
+                          <span style="font-size:12px; color:#5f6368;">ยกเลิก</span>
+                          <span class="ga-primary-btn hotspot-outline" style="position:relative;">
+                            <span class="hotspot-badge" style="top:-12px; right:-10px;">9</span>
+                            ฉันยอมรับ
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stage-caption">หน้าจอกด “ฉันยอมรับ” เพื่อเสร็จสิ้นการสร้างบัญชี Gmail บนคอมพิวเตอร์</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 3: YEAR CONVERTER, EMAIL NAMING STANDARD & TROUBLESHOOTING
+           =============================================================== -->
+      <section id="sec-helper" class="guide-section" aria-label="ตัวช่วยแปลงปี ค.ศ. และแนวทางตั้งชื่ออีเมลศูนย์ฯ">
+
+        <!-- Interactive B.E. to A.D. Converter -->
+        <div class="ref-card" style="margin-bottom:24px;">
+          <h3>🗓️ ตัวช่วยแปลงปีเกิด พ.ศ. &rarr; ค.ศ. (สำหรับกรอกในขั้นตอนที่ 3)</h3>
+          <p style="margin:0; font-size:14.5px; color:var(--ink-secondary);">
+            เนื่องจากฟอร์มสมัคร Gmail รับเฉพาะ <strong>ปีคริสต์ศักราช (ค.ศ.)</strong> สามารถพิมพ์ปี พ.ศ. เกิดลงในช่องด้านล่างเพื่อดูเลขปี ค.ศ. ที่ต้องกรอกได้ทันที (สูตรคำนวณ: <code>พ.ศ. - 543 = ค.ศ.</code>):
+          </p>
+          <div class="year-converter-box">
+            <label for="be-year-input" style="font-weight:700; color:var(--navy);">พิมพ์ปี พ.ศ. เกิด:</label>
+            <input id="be-year-input" class="year-input" type="number" min="2440" max="2569" value="2518" aria-label="ปี พ.ศ. เกิด">
+            <span style="font-weight:700; color:var(--ink-secondary);">&rarr; กรอกในช่องปีของ Gmail ว่า:</span>
+            <div id="ad-year-output" class="year-result-badge" aria-live="polite">ค.ศ. 1975</div>
+            <span id="year-hint" style="font-size:12.5px; color:var(--muted);">(ตัวอย่าง: พ.ศ. 2518 &minus; 543 = 1975)</span>
+          </div>
+        </div>
+
+        <!-- Naming Standard for Center Gmail -->
+        <div class="ref-card" style="margin-bottom:24px;">
+          <h3>📧 แนวทางการตั้งชื่ออีเมลกลางและเก็บรักษาบัญชีสำหรับ “ศูนย์ไกล่เกลี่ยข้อพิพาทภาคประชาชน”</h3>
+          <p style="margin:0 0 14px; font-size:14.5px; color:var(--ink-secondary);">
+            เพื่อให้คณะทำงานประจำศูนย์ฯ จดจำง่าย และส่งมอบบัญชีต่อให้คณะทำงานชุดถัดไปดูแลหมุด Google Maps ได้อย่างต่อเนื่อง แนะนำให้ตั้งชื่ออีเมลโดยอิงกับ <strong>เลขรหัสศูนย์ฯ</strong> ดังนี้ครับ:
+          </p>
+
+          <div class="table-scroll">
+            <table class="template-table">
+              <thead>
+                <tr>
+                  <th>หัวข้อ</th>
+                  <th>แนวทางปฏิบัติที่แนะนำสำหรับศูนย์ฯ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>โครงสร้างชื่ออีเมล (Username)</strong></td>
+                  <td>
+                    <div>ใช้อักษรย่อภาษาอังกฤษของศูนย์ฯ (เช่น <code>skc.</code> หรือ <code>mediation.</code>) ตามด้วยรหัสจังหวัดและเลขรหัสศูนย์ฯ ตัวพิมพ์เล็กทั้งหมด</div>
+                    <div style="margin-top:6px; font-size:13.5px; color:var(--muted);">
+                      • ตัวอย่างกรุงเทพมหานคร (จากรหัส <em>ศกช.กท 0102XX</em>): <code>skc.bkk0102xx@gmail.com</code><br>
+                      • ตัวอย่างต่างจังหวัด: <code>skc.6501xx@gmail.com</code> หรือ <code>mediation.0102xx@gmail.com</code><br>
+                      • <strong>กฎเหล็กของ Gmail:</strong> ห้ามเว้นวรรค ห้ามใช้วงเล็บ <code>()</code> ห้ามใช้ขีดกลาง <code>-</code> หรือขีดล่าง <code>_</code> ใช้ได้เฉพาะ <code>a-z</code>, <code>0-9</code> และจุด <code>.</code> เท่านั้น
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="skc.bkk">
+                      📋 คัดลอกคำนำหน้า skc.bkk
+                    </button>
+                    <button type="button" class="copy-btn" data-copy="mediation.">
+                      📋 คัดลอกคำนำหน้า mediation.
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>การตั้งรหัสผ่าน (Password)</strong></td>
+                  <td>
+                    ความยาวอย่างน้อย <strong>8 ตัวอักษรขึ้นไป</strong> ผสมตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก ตัวเลข และสัญลักษณ์ เช่น <code>@</code> หรือ <code>#</code> (หลีกเลี่ยงการตั้งเป็นเบอร์โทรศัพท์ล้วนหรือ <code>12345678</code> เพราะระบบจะไม่อนุมัติ)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>การผูกเบอร์โทรและอีเมลสำรอง</strong></td>
+                  <td>
+                    แนะนำให้ผูก <strong>เบอร์โทรศัพท์ผู้ประสานงานหลัก</strong> ควบคู่กับ <strong>อีเมลสำรอง</strong> ของประธานศูนย์ฯ หรือเลขานุการศูนย์ฯ อีก 1 ท่าน เพื่อป้องกันปัญหาเข้าบัญชีไม่ได้เมื่อมีการเปลี่ยนเบอร์โทรศัพท์ในอนาคต
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>การจดบันทึกในแฟ้มทะเบียนศูนย์ฯ</strong></td>
+                  <td>
+                    หลังจากสมัครสำเร็จ ให้จด <strong>(1) ชื่อที่อยู่อีเมลเต็ม (@gmail.com) (2) รหัสผ่าน (3) วันเดือนปีเกิด ค.ศ. ที่ใช้สมัคร และ (4) เบอร์โทรศัพท์ที่ผูกไว้</strong> เก็บไว้ในแฟ้มเอกสารสำคัญประจำศูนย์ฯ สำหรับส่งต่องาน
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Troubleshooting Grid -->
+        <div class="ref-grid">
+          <div class="ref-card">
+            <h3>⚠️ แก้ปัญหา: ขึ้นตัวแดง “ชื่อผู้ใช้นี้มีผู้อื่นใช้แล้ว”</h3>
+            <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+              ระบบ Gmail ไม่อนุญาตให้ตั้งชื่อซ้ำกับบัญชีที่มีอยู่แล้วทั่วโลก (รวมถึงชื่อที่เคยมีผู้สมัครไว้ในอดีตแม้ลบบัญชีไปแล้ว) <strong>วิธีแก้:</strong> ให้เติมจุดคั่นหรือเติมรหัสจังหวัด/เลขรหัสศูนย์ฯ ให้ครบทุกหลัก เช่น เปลี่ยนจาก <code>skc01@gmail.com</code> เป็น <code>skc.bkk0102xx@gmail.com</code> *(ตัวอย่าง)* แล้วกดถัดไปอีกครั้ง
+            </p>
+          </div>
+
+          <div class="ref-card">
+            <h3>⚠️ แก้ปัญหา: ไม่ได้รับข้อความ SMS รหัส 6 หลัก</h3>
+            <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+              ตรวจสอบว่าพิมพ์เบอร์โทรศัพท์ 10 หลักถูกต้องและเลือกประเทศเป็น <strong>ไทย (+66)</strong> แล้วรอประมาณ 1 นาที หากยังไม่ได้รับ ให้กดปุ่ม <strong>“ขอรหัสใหม่”</strong> หรือตรวจสอบว่าเบอร์โทรศัพท์ดังกล่าวเคยใช้สมัครบัญชี Google ติดต่อกันหลายบัญชีเกินโควตาในวันเดียวกันหรือไม่ (สามารถสลับใช้เบอร์มือถือของคณะทำงานอีกท่านรับรหัสแทนได้)
+            </p>
+          </div>
+        </div>
+
+        <div style="font-size:13.5px; color:var(--muted);">
+          ศึกษาคำแนะนำทางการเพิ่มเติมได้ที่ <a href="https://support.google.com/accounts/answer/27441?hl=th&co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener">ศูนย์ช่วยเหลือบัญชี Google (ขั้นตอนสำหรับมือถือและคอมพิวเตอร์) ↗</a>
+        </div>
+
+      </section>
+
+      <footer class="footer-note">
+        <div>คู่มือสาธิตหน้าจอการสมัครบัญชี Gmail (เมนูภาษาไทย) สำหรับศูนย์ไกล่เกลี่ยข้อพิพาทภาคประชาชน</div>
+        <div>การสมัครบัญชี Gmail ส่วนบุคคลเพื่อใช้งานประจำศูนย์ฯ ไม่มีค่าธรรมเนียม</div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const sections = document.querySelectorAll('.guide-section');
+
+      function activateSection(targetId) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-target') === targetId;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        sections.forEach((sec) => {
+          sec.classList.toggle('active', sec.id === targetId);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateSection(btn.getAttribute('data-target'));
+        });
+      });
+
+      function scrollToStep(stepId) {
+        const el = document.getElementById(stepId);
+        if (!el) return;
+
+        document.querySelectorAll('.step-card').forEach((card) => {
+          card.classList.remove('focused-step');
+        });
+        document.querySelectorAll('.step-chip').forEach((chip) => {
+          chip.classList.toggle('highlighted', chip.getAttribute('data-jump') === stepId);
+        });
+
+        el.classList.add('focused-step');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      document.querySelectorAll('.step-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          scrollToStep(chip.getAttribute('data-jump'));
+        });
+      });
+
+      document.querySelectorAll('.screen-hotspot[data-goto]').forEach((hotspot) => {
+        hotspot.addEventListener('click', () => {
+          scrollToStep(hotspot.getAttribute('data-goto'));
+        });
+      });
+
+      // B.E. to A.D. Year Converter
+      const beInput = document.getElementById('be-year-input');
+      const adOutput = document.getElementById('ad-year-output');
+      const yearHint = document.getElementById('year-hint');
+
+      if (beInput && adOutput && yearHint) {
+        beInput.addEventListener('input', () => {
+          const val = parseInt(beInput.value, 10);
+          if (Number.isNaN(val)) {
+            adOutput.textContent = 'กรุณาพิมพ์ปี พ.ศ. 4 หลัก';
+            yearHint.textContent = '';
+            return;
+          }
+          if (val >= 2400 && val <= 2600) {
+            const ad = val - 543;
+            adOutput.textContent = 'ค.ศ. ' + ad;
+            yearHint.textContent = '(คำนวณจาก พ.ศ. ' + val + ' − 543 = ' + ad + ')';
+          } else if (val >= 1900 && val <= 2030) {
+            adOutput.textContent = 'ค.ศ. ' + val;
+            yearHint.textContent = '(ตัวเลขนี้เป็นปี ค.ศ. อยู่แล้ว สามารถนำไปกรอกได้เลย)';
+          } else {
+            adOutput.textContent = 'ตรวจสอบปี พ.ศ. อีกครั้ง';
+            yearHint.textContent = 'ตัวอย่างเช่น พ.ศ. 2518';
+          }
+        });
+      }
+
+      // Copy template buttons
+      document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+        const originalLabel = btn.textContent.trim();
+        btn.addEventListener('click', async () => {
+          const textToCopy = btn.getAttribute('data-copy') || '';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(textToCopy);
+            }
+            btn.classList.add('copied');
+            btn.textContent = '✓ คัดลอกแล้ว นำไปพิมพ์ต่อด้วยเลขรหัสศูนย์ได้เลย';
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              btn.textContent = originalLabel;
+            }, 2200);
+          } catch (e) {
+            btn.textContent = textToCopy;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
