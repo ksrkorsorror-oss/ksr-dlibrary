@@ -22,7 +22,7 @@ let searchTerm = '';
 async function loadDocuments() {
   resultsEl.innerHTML = '<div class="empty-state">กำลังโหลดรายการเอกสาร…</div>';
   try {
-    const url = `${SUPABASE_URL}/rest/v1/library_documents?select=library_id,library_title,library_category,library_file_path,library_cover_path&library_is_published=eq.true&order=library_created_at.desc`;
+    const url = `${SUPABASE_URL}/rest/v1/library_documents?select=library_id,library_title,library_category,library_file_path,library_cover_path,library_sort_order&library_is_published=eq.true&order=library_sort_order.asc,library_created_at.desc`;
     const res = await fetch(url, {
       headers: {
         apikey: SUPABASE_ANON_KEY,

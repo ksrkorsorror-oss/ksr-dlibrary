@@ -9,6 +9,7 @@ create table public.library_documents (
   ),
   library_file_path text not null check (btrim(library_file_path) <> ''),
   library_cover_path text,
+  library_sort_order integer not null default 0,
   library_is_published boolean not null default false,
   library_created_at timestamptz not null default now()
 );
@@ -22,7 +23,7 @@ create policy library_read_published
   using (library_is_published);
 
 create index library_documents_published_order
-  on public.library_documents (library_created_at desc, library_id)
+  on public.library_documents (library_sort_order asc, library_created_at desc, library_id)
   where library_is_published;
 
 commit;
