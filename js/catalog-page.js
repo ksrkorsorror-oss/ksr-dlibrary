@@ -139,13 +139,7 @@ categoriesEl.addEventListener('click', (e) => {
   categoriesEl.querySelectorAll('button[data-category]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b === btn));
   });
-  initSilentStaffHeaderBar({
-  container: staffHeaderActions,
-  pillEl: staffHeaderPill,
-  logoutBtn: homeLogoutBtn,
-  onLogout: () => showToast('ออกจากโหมดเจ้าหน้าที่เรียบร้อยแล้ว'),
-});
-loadPage(0, false);
+  loadPage(0, false);
 });
 
 tilesBtn.addEventListener('click', () => {
@@ -182,5 +176,6 @@ initSilentStaffHeaderBar({
   pillEl: staffHeaderPill,
   logoutBtn: homeLogoutBtn,
   onLogout: () => showToast('ออกจากโหมดเจ้าหน้าที่เรียบร้อยแล้ว'),
+  onError: (msg) => showToast(`เชื่อมต่อสิทธิ์เจ้าหน้าที่ไม่สำเร็จ: ${msg}`),
 });
 loadPage(0, false);

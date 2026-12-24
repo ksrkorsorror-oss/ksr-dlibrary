@@ -1,5 +1,18 @@
 import { supabase } from './supabase-client.js';
 
+// เก็บ SSO Token จาก URL Hash ทันทีตั้งแต่เริ่มโหลดโมดูล ก่อนมีการเรียก async ใดๆ
+function captureInitialSsoToken() {
+  const rawHash = window.location.hash.replace(/^#/, '');
+  if (!rawHash) return null;
+  const params = new URLSearchParams(rawHash);
+  const token = params.get('ksr_token') || params.get('access_token');
+  if (!token) return null;
+  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  return token;
+}
+
+let pendingSsoToken = captureInitialSsoToken();
+
 async function exchangeWithKsrSso(ksrAccessToken) {
   const res = await fetch('/api/auth/ksr-sso', {
     method: 'POST',
@@ -8,7 +21,7 @@ async function exchangeWithKsrSso(ksrAccessToken) {
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || !json.tokenHash) {
-    throw new Error(json.error || 'ไม่สามารถยืนยันสิทธิ์จากระบบ All KSR ได้');
+    throw new Error(json.error || `ไม่สามารถยืนยันสิทธิ์จากระบบ All KSR ได้ (HTTP ${res.status})`);
   }
 
   const { error: otpErr } = await supabase.auth.verifyOtp({
@@ -22,15 +35,10 @@ async function exchangeWithKsrSso(ksrAccessToken) {
 }
 
 export async function consumeSsoHashIfPresent() {
-  const rawHash = window.location.hash.replace(/^#/, '');
-  if (!rawHash) return null;
-  const params = new URLSearchParams(rawHash);
-  const ksrAccessToken = params.get('access_token');
-  if (!ksrAccessToken) return null;
-
-  // ล้าง token ออกจากแถบ URL ทันทีเพื่อความปลอดภัย
-  window.history.replaceState(null, '', window.location.pathname + window.location.search);
-  return exchangeWithKsrSso(ksrAccessToken);
+  const token = pendingSsoToken || captureInitialSsoToken();
+  pendingSsoToken = null;
+  if (!token) return null;
+  return exchangeWithKsrSso(token);
 }
 
 export async function loadActiveStaffProfile() {
@@ -63,20 +71,24 @@ export async function signOutStaff() {
   await supabase.auth.signOut({ scope: 'local' });
 }
 
-export async function initSilentStaffHeaderBar({ container, pillEl, logoutBtn, onLogout }) {
+export async function initSilentStaffHeaderBar({ container, pillEl, logoutBtn, onLogout, onError }) {
   logoutBtn?.addEventListener('click', async () => {
     await signOutStaff();
     if (container) container.hidden = true;
     onLogout?.();
   });
 
+  const hadSsoToken = Boolean(pendingSsoToken);
   try {
     await consumeSsoHashIfPresent();
     const staff = await loadActiveStaffProfile();
     if (!staff || !container || !pillEl) return;
     pillEl.textContent = `${staff.fullName} (${staff.isAdmin ? 'Admin' : 'เจ้าหน้าที่'})`;
     container.hidden = false;
-  } catch {
-    // ไม่รบกวนการเปิดอ่านหน้าชั้นหนังสือของผู้ใช้งานทั่วไป
+  } catch (err) {
+    console.error('[KSR-DLibrary SSO]', err);
+    if (hadSsoToken) {
+      onError?.(err instanceof Error ? err.message : 'ยืนยันสิทธิ์ไม่สำเร็จ');
+    }
   }
 }

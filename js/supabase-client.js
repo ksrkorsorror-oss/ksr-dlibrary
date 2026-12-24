@@ -51,6 +51,7 @@ export const supabase = createClient(runtimeConfig.supabaseUrl, runtimeConfig.su
       : 'ksr-dlibrary-auth-token',
     autoRefreshToken: true,
     persistSession: true,
+    detectSessionInUrl: false,
   },
 });
 

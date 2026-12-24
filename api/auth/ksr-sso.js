@@ -96,11 +96,21 @@ export default async function handler(req, res) {
     const verifiedEmail = authData.user.email.toLowerCase();
     const verifiedMetaName = authData.user.user_metadata?.full_name || '';
 
-    const { data: ksrRole, error: roleErr } = await ksrClient
+    let { data: ksrRole, error: roleErr } = await ksrClient
       .from('app_user_roles')
       .select('full_name, role, department, status, can_dlibrary')
       .ilike('email', verifiedEmail)
       .maybeSingle();
+
+    if (roleErr && /can_dlibrary/i.test(roleErr.message || '')) {
+      const fallback = await ksrClient
+        .from('app_user_roles')
+        .select('full_name, role, department, status')
+        .ilike('email', verifiedEmail)
+        .maybeSingle();
+      ksrRole = fallback.data;
+      roleErr = fallback.error;
+    }
 
     if (roleErr) {
       return sendJson(res, 500, {
