@@ -41,9 +41,16 @@ export async function consumeSsoHashIfPresent() {
   return exchangeWithKsrSso(token);
 }
 
-export async function loadActiveStaffProfile() {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session?.user?.id) return null;
+export async function loadActiveStaffProfile({ throwOnError = false } = {}) {
+  const { data: { session }, error: sessErr } = await supabase.auth.getSession();
+  if (sessErr) {
+    if (throwOnError) throw new Error(`อ่านเซสชันไม่สำเร็จ: ${sessErr.message}`);
+    return null;
+  }
+  if (!session?.user?.id) {
+    if (throwOnError) throw new Error('เปิดเซสชันไม่สำเร็จ (ไม่พบ session หลัง verifyOtp)');
+    return null;
+  }
 
   const { data, error } = await supabase
     .from('app_library_users')
@@ -53,6 +60,10 @@ export async function loadActiveStaffProfile() {
 
   if (error || !data || !data.app_is_active) {
     await supabase.auth.signOut({ scope: 'local' });
+    if (throwOnError) {
+      const reason = error?.message || (!data ? 'ไม่พบข้อมูลสิทธิ์ใน app_library_users' : 'บัญชีถูกปิดใช้งาน');
+      throw new Error(`ตรวจสอบสิทธิ์ในห้องสมุดไม่ผ่าน: ${reason}`);
+    }
     return null;
   }
 
@@ -81,7 +92,7 @@ export async function initSilentStaffHeaderBar({ container, pillEl, logoutBtn, o
   const hadSsoToken = Boolean(pendingSsoToken);
   try {
     await consumeSsoHashIfPresent();
-    const staff = await loadActiveStaffProfile();
+    const staff = await loadActiveStaffProfile({ throwOnError: hadSsoToken });
     if (!staff || !container || !pillEl) return;
     pillEl.textContent = `${staff.fullName} (${staff.isAdmin ? 'Admin' : 'เจ้าหน้าที่'})`;
     container.hidden = false;

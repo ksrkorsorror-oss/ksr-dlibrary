@@ -171,11 +171,24 @@ resultsEl.addEventListener('click', async (e) => {
   }
 });
 
+function showSsoErrorBanner(message) {
+  let el = document.getElementById('sso-error-banner');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'sso-error-banner';
+    el.className = 'sso-error-banner';
+    el.setAttribute('role', 'alert');
+    document.querySelector('header')?.after(el);
+  }
+  el.innerHTML = `<div class="wrap sso-error-inner"><span>เชื่อมต่อสิทธิ์เจ้าหน้าที่ไม่สำเร็จ: ${escapeHtml(message)}</span><button type="button" class="btn-secondary btn-compact" id="close-sso-err">ปิด</button></div>`;
+  document.getElementById('close-sso-err')?.addEventListener('click', () => el.remove());
+}
+
 initSilentStaffHeaderBar({
   container: staffHeaderActions,
   pillEl: staffHeaderPill,
   logoutBtn: homeLogoutBtn,
   onLogout: () => showToast('ออกจากโหมดเจ้าหน้าที่เรียบร้อยแล้ว'),
-  onError: (msg) => showToast(`เชื่อมต่อสิทธิ์เจ้าหน้าที่ไม่สำเร็จ: ${msg}`),
+  onError: showSsoErrorBanner,
 });
 loadPage(0, false);

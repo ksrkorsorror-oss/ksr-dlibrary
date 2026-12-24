@@ -145,7 +145,16 @@ export default async function handler(req, res) {
       .ilike('app_email', verifiedEmail)
       .maybeSingle();
 
-    const userId = existingStaff?.app_user_id || (await ensureAuthUserId(dlibAdmin, verifiedEmail));
+    const ensuredUserId = existingStaff?.app_user_id || (await ensureAuthUserId(dlibAdmin, verifiedEmail));
+    const { data: magic, error: linkErr } = await dlibAdmin.auth.admin.generateLink({
+      type: 'magiclink',
+      email: verifiedEmail,
+    });
+    if (linkErr || !magic?.properties?.hashed_token) {
+      throw new Error(linkErr?.message || 'สร้างเซสชันไม่สำเร็จ');
+    }
+
+    const userId = magic.user?.id || ensuredUserId;
     const displayName = (ksrRole?.full_name || verifiedMetaName || verifiedEmail.split('@')[0])
       .replace(/\[.*?\]|\{.*?\}|\(.*?\)/g, '')
       .trim();
@@ -155,6 +164,10 @@ export default async function handler(req, res) {
       : existingStaff
         ? Boolean(existingStaff.app_can_publish)
         : true;
+
+    if (existingStaff && existingStaff.app_user_id !== userId) {
+      await dlibAdmin.from('app_library_users').delete().eq('app_user_id', existingStaff.app_user_id);
+    }
 
     const { error: upsertErr } = await dlibAdmin.from('app_library_users').upsert(
       [
@@ -172,14 +185,6 @@ export default async function handler(req, res) {
       { onConflict: 'app_user_id' }
     );
     if (upsertErr) throw new Error(upsertErr.message);
-
-    const { data: magic, error: linkErr } = await dlibAdmin.auth.admin.generateLink({
-      type: 'magiclink',
-      email: verifiedEmail,
-    });
-    if (linkErr || !magic?.properties?.hashed_token) {
-      throw new Error(linkErr?.message || 'สร้างเซสชันไม่สำเร็จ');
-    }
 
     return sendJson(res, 200, {
       ok: true,
