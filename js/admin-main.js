@@ -1,7 +1,5 @@
 import {
   consumeSsoHashIfPresent,
-  getAllKsrBridgeUrl,
-  getAllKsrLoginUrl,
   loadActiveStaffProfile,
   signOutStaff,
 } from './auth-gate.js';
@@ -12,10 +10,6 @@ import { setupDocumentFormModal } from './admin-form-ui.js';
 import { renderAuditTab, renderStaffTab } from './admin-staff-ui.js';
 
 const authLoading = document.getElementById('auth-loading');
-const authGate = document.getElementById('auth-gate');
-const authError = document.getElementById('auth-error');
-const ssoBtn = document.getElementById('all-ksr-sso-btn');
-const loginLink = document.getElementById('all-ksr-login-link');
 const adminApp = document.getElementById('admin-app');
 const staffPill = document.getElementById('staff-pill');
 const logoutBtn = document.getElementById('logout-btn');
@@ -39,11 +33,6 @@ function showToast(message) {
   toastEl.textContent = message;
   toastEl.hidden = false;
   toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3000);
-}
-
-function showAuthError(msg) {
-  authError.textContent = msg || '';
-  authError.hidden = !msg;
 }
 
 function getFilteredDocs() {
@@ -104,7 +93,6 @@ function setTab(tab) {
 function enterAdminDashboard(staff) {
   currentStaff = staff;
   authLoading.hidden = true;
-  authGate.hidden = true;
   adminApp.hidden = false;
   logoutBtn.hidden = false;
   staffPill.hidden = false;
@@ -116,20 +104,9 @@ function enterAdminDashboard(staff) {
   setTab('documents');
 }
 
-function showLoginScreen(errorMessage = '') {
-  currentStaff = null;
-  authLoading.hidden = true;
-  adminApp.hidden = true;
-  logoutBtn.hidden = true;
-  staffPill.hidden = true;
-  authGate.hidden = false;
-  showAuthError(errorMessage);
-}
-
 logoutBtn.addEventListener('click', async () => {
   await signOutStaff();
-  showLoginScreen();
-  showToast('ออกจากระบบเรียบร้อยแล้ว');
+  window.location.replace('index.html');
 });
 
 document.getElementById('add-doc-btn').addEventListener('click', () => {
@@ -147,18 +124,18 @@ document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => {
   });
 });
 
-ssoBtn.href = getAllKsrBridgeUrl();
-loginLink.href = getAllKsrLoginUrl();
-
 async function boot() {
   try {
     await consumeSsoHashIfPresent();
     const staff = await loadActiveStaffProfile();
-    if (staff) enterAdminDashboard(staff);
-    else showLoginScreen();
-  } catch (err) {
-    showLoginScreen(err.message);
+    if (staff) {
+      enterAdminDashboard(staff);
+      return;
+    }
+  } catch {
+    // ไม่พบสิทธิ์ที่ยืนยันแล้ว ให้กลับหน้าแรกของห้องสมุด
   }
+  window.location.replace('index.html');
 }
 
 boot();

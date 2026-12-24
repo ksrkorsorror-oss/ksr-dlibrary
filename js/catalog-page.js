@@ -1,4 +1,5 @@
 import { CATEGORY_LABELS, SOURCE_TYPE_LABELS } from './config.js';
+import { initSilentStaffHeaderBar } from './auth-gate.js';
 import { fetchPublicDocuments } from './document-service.js';
 import { escapeHtml, isSafeDocumentHref, isSafeImageSrc } from './sanitize.js';
 import { formatBytes, formatCount } from './supabase-client.js';
@@ -13,6 +14,9 @@ const rowsBtn = document.getElementById('rows');
 const loadMoreWrap = document.getElementById('load-more-wrap');
 const loadMoreBtn = document.getElementById('load-more-btn');
 const toastEl = document.getElementById('toast');
+const staffHeaderActions = document.getElementById('staff-header-actions');
+const staffHeaderPill = document.getElementById('staff-header-pill');
+const homeLogoutBtn = document.getElementById('home-logout-btn');
 
 let items = [];
 let totalCount = 0;
@@ -135,7 +139,13 @@ categoriesEl.addEventListener('click', (e) => {
   categoriesEl.querySelectorAll('button[data-category]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b === btn));
   });
-  loadPage(0, false);
+  initSilentStaffHeaderBar({
+  container: staffHeaderActions,
+  pillEl: staffHeaderPill,
+  logoutBtn: homeLogoutBtn,
+  onLogout: () => showToast('ออกจากโหมดเจ้าหน้าที่เรียบร้อยแล้ว'),
+});
+loadPage(0, false);
 });
 
 tilesBtn.addEventListener('click', () => {
@@ -167,4 +177,10 @@ resultsEl.addEventListener('click', async (e) => {
   }
 });
 
+initSilentStaffHeaderBar({
+  container: staffHeaderActions,
+  pillEl: staffHeaderPill,
+  logoutBtn: homeLogoutBtn,
+  onLogout: () => showToast('ออกจากโหมดเจ้าหน้าที่เรียบร้อยแล้ว'),
+});
 loadPage(0, false);

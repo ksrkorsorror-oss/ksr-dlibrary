@@ -32,6 +32,18 @@ header .wrap { padding: 14px 0; }
 .brand-link { text-decoration: none; }
 .brand small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
 .brand-logo { width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; }
+.admin-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.staff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+}
 
 button, input, select, textarea, a { font: inherit; }
 button { cursor: pointer; color: inherit; }
@@ -239,8 +251,6 @@ h2 { font-size: 26px; margin: 12px 0 4px; }
 .site-footer strong { display: block; font-size: 15px; color: var(--ink); }
 .site-footer p { margin: 6px 0; color: var(--ink); }
 .site-footer small { display: block; margin-top: 6px; color: var(--muted); }
-.footer-staff-link { margin-top: 10px; }
-.footer-staff-link a { font-size: 13px; color: #7c6230; text-decoration: none; border-bottom: 1px dotted var(--bronze); padding: 4px 2px; }
 
 .training-banner {
   background: #78350f;

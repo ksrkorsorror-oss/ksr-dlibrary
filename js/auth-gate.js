@@ -1,16 +1,4 @@
-import { runtimeConfig, supabase } from './supabase-client.js';
-
-export function getAllKsrBridgeUrl() {
-  return `${runtimeConfig.allKsrOrigin}/dlibrary-bridge`;
-}
-
-export function getAllKsrLoginUrl() {
-  return `${runtimeConfig.allKsrOrigin}/login?next=/dlibrary-bridge`;
-}
-
-export function getAllKsrHrUrl() {
-  return `${runtimeConfig.allKsrOrigin}/hr`;
-}
+import { supabase } from './supabase-client.js';
 
 async function exchangeWithKsrSso(ksrAccessToken) {
   const res = await fetch('/api/auth/ksr-sso', {
@@ -73,4 +61,22 @@ export async function loadActiveStaffProfile() {
 
 export async function signOutStaff() {
   await supabase.auth.signOut({ scope: 'local' });
+}
+
+export async function initSilentStaffHeaderBar({ container, pillEl, logoutBtn, onLogout }) {
+  logoutBtn?.addEventListener('click', async () => {
+    await signOutStaff();
+    if (container) container.hidden = true;
+    onLogout?.();
+  });
+
+  try {
+    await consumeSsoHashIfPresent();
+    const staff = await loadActiveStaffProfile();
+    if (!staff || !container || !pillEl) return;
+    pillEl.textContent = `${staff.fullName} (${staff.isAdmin ? 'Admin' : 'เจ้าหน้าที่'})`;
+    container.hidden = false;
+  } catch {
+    // ไม่รบกวนการเปิดอ่านหน้าชั้นหนังสือของผู้ใช้งานทั่วไป
+  }
 }

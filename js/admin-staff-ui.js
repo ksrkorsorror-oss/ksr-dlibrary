@@ -1,4 +1,3 @@
-import { getAllKsrHrUrl } from './auth-gate.js';
 import { fetchAuditLogs, fetchStaffUsers, updateStaffPermissions } from './document-service.js';
 import { escapeHtml } from './sanitize.js';
 import { formatThaiDateTime } from './supabase-client.js';
@@ -21,9 +20,8 @@ export async function renderStaffTab(container, { currentUserId, showToast }) {
   try {
     const users = await fetchStaffUsers();
     const banner = `
-      <div class="alert-box alert-info" style="margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <span>การเพิ่มหรือถอดสิทธิ์เจ้าหน้าที่รายใหม่ให้กำหนดผ่านช่องติ๊ก <strong>ห้องสมุด</strong> ในระบบทำเนียบ All KSR (ระบบจะซิงก์สิทธิ์อัตโนมัติเมื่อเจ้าหน้าที่เข้าสู่ระบบ)</span>
-        <a class="btn-secondary btn-sm" href="${getAllKsrHrUrl()}" target="_blank" rel="noopener noreferrer">เปิดระบบทำเนียบ All KSR ↗</a>
+      <div class="alert-box alert-info" style="margin-bottom:14px;">
+        กำหนดสิทธิ์เจ้าหน้าที่ผู้รับผิดชอบผ่านช่องติ๊ก <strong>ห้องสมุด</strong> ในระบบทำเนียบบุคลากร All KSR ระบบจะซิงก์สิทธิ์อัตโนมัติเมื่อเจ้าหน้าที่เปิดห้องสมุดจาก All KSR
       </div>`;
 
     if (!users.length) {
