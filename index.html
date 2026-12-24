@@ -1,9 +1,79 @@
 <!doctype html>
-<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KSR-DLibrary · กสร. ห้องสมุดดิจิทัล</title>
-<link rel="stylesheet" href="styles.css">
-<script defer src="navigation.js"></script>
-<header><div class="wrap"><div class="brand"><img src="branding/logo-rlpd.png" alt="โลโก้กรมคุ้มครองสิทธิและเสรีภาพ" class="brand-logo"><div>KSR-DLibrary<small>กสร. ห้องสมุดดิจิทัล</small></div></div></div></header>
-<main><section class="hero"><div class="wrap"><div class="row"><div><div class="eyebrow">DIGITAL LIBRARY</div><h1>ทุกความรู้ อยู่ใกล้แค่ปลายนิ้ว</h1><p>แหล่งรวมคู่มือ แบบฟอร์ม และเอกสารสำหรับการปฏิบัติงานด้านการไกล่เกลี่ย</p></div><div class="books" aria-hidden="true"><i></i><i></i><i></i></div></div><label class="search"><span aria-hidden="true">⚲</span><input type="search" id="query" aria-label="ค้นหาเอกสาร" placeholder="ค้นหาคู่มือ แบบฟอร์ม หรือเอกสาร…"></label></div></section>
-<section id="catalog" class="wrap"><div class="categories" id="categories"><button type="button" data-category="all" aria-pressed="true"><span aria-hidden="true">⊞</span>ทั้งหมด</button><button type="button" data-category="คู่มือ" aria-pressed="false"><span aria-hidden="true">◫</span>คู่มือ</button><button type="button" data-category="แบบฟอร์ม" aria-pressed="false"><span aria-hidden="true">▤</span>แบบฟอร์ม</button><button type="button" data-category="กฎหมาย" aria-pressed="false"><span aria-hidden="true">⚖</span>กฎหมาย</button><button type="button" data-category="เอกสาร" aria-pressed="false"><span aria-hidden="true">▱</span>เอกสาร</button></div><div class="row"><h2 id="heading">คู่มือแนะนำ</h2><div class="views"><button type="button" id="tiles" aria-label="แสดงแบบชั้นหนังสือ" aria-pressed="true">⊞</button><button type="button" id="rows" aria-label="แสดงแบบรายการ" aria-pressed="false">☷</button></div></div><div class="grid" id="results" aria-live="polite"></div></section></main>
-<footer id="office"><div class="wrap"><strong>กองส่งเสริมการระงับข้อพิพาท กรมคุ้มครองสิทธิและเสรีภาพ</strong><p>อาคารกระทรวงยุติธรรม ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร 10210</p><small>KSR-DLibrary Version 1.0 • กสร. ห้องสมุดดิจิทัล</small></div></footer>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KSR-DLibrary · กสร. ห้องสมุดดิจิทัล</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/catalog-page.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand brand-link" href="index.html">
+        <img src="branding/logo-rlpd.png" alt="โลโก้กรมคุ้มครองสิทธิและเสรีภาพ" class="brand-logo">
+        <div>KSR-DLibrary<small>กสร. ห้องสมุดดิจิทัล</small></div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="row">
+          <div>
+            <div class="eyebrow">DIGITAL LIBRARY</div>
+            <h1>ทุกความรู้ อยู่ใกล้แค่ปลายนิ้ว</h1>
+            <p>แหล่งรวมคู่มือ แบบฟอร์ม และเอกสารสำหรับการปฏิบัติงานด้านการไกล่เกลี่ย</p>
+          </div>
+          <div class="books" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <label class="search">
+          <span aria-hidden="true">⚲</span>
+          <input type="search" id="query" aria-label="ค้นหาเอกสาร" placeholder="ค้นหาชื่อเอกสาร รหัส หรือคำสำคัญ…" enterkeyhint="search">
+        </label>
+      </div>
+    </section>
+
+    <section id="catalog" class="wrap">
+      <div class="categories" id="categories">
+        <button type="button" data-category="all" aria-pressed="true"><span aria-hidden="true">⊞</span>ทั้งหมด</button>
+        <button type="button" data-category="manual" aria-pressed="false"><span aria-hidden="true">◫</span>คู่มือ</button>
+        <button type="button" data-category="form" aria-pressed="false"><span aria-hidden="true">▤</span>แบบฟอร์ม</button>
+        <button type="button" data-category="law" aria-pressed="false"><span aria-hidden="true">⚖</span>กฎหมาย</button>
+        <button type="button" data-category="document" aria-pressed="false"><span aria-hidden="true">▱</span>เอกสาร</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <h2 id="heading">คู่มือแนะนำ</h2>
+          <p id="result-meta" class="result-meta"></p>
+        </div>
+        <div class="views">
+          <button type="button" id="tiles" aria-label="แสดงแบบชั้นหนังสือ" aria-pressed="true">⊞</button>
+          <button type="button" id="rows" aria-label="แสดงแบบรายการ" aria-pressed="false">☷</button>
+        </div>
+      </div>
+
+      <div class="grid" id="results" aria-live="polite"></div>
+
+      <div class="load-more-wrap" id="load-more-wrap" hidden>
+        <button type="button" id="load-more-btn" class="btn-secondary">โหลดเอกสารเพิ่มเติม</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="office" class="site-footer">
+    <div class="wrap">
+      <strong>กองส่งเสริมการระงับข้อพิพาท กรมคุ้มครองสิทธิและเสรีภาพ</strong>
+      <p>อาคารกระทรวงยุติธรรม ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร 10210</p>
+      <small>KSR-DLibrary Version 1.0 • กสร. ห้องสมุดดิจิทัล</small>
+      <div class="footer-staff-link">
+        <a href="admin.html">สำหรับเจ้าหน้าที่ผู้ได้รับมอบหมาย</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
 </html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>อ่านเอกสาร · KSR-DLibrary</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/reader-page.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand brand-link" href="index.html">
+        <img src="branding/logo-rlpd.png" alt="โลโก้กรมคุ้มครองสิทธิและเสรีภาพ" class="brand-logo">
+        <div>KSR-DLibrary<small>กสร. ห้องสมุดดิจิทัล</small></div>
+      </a>
+      <a href="index.html" class="btn-secondary btn-compact">← กลับชั้นหนังสือ</a>
+    </div>
+  </header>
+
+  <main class="reader-main">
+    <section class="wrap reader-shell" id="reader-root" aria-live="polite">
+      <div class="empty-state">กำลังโหลดเอกสาร…</div>
+    </section>
+  </main>
+
+  <footer id="office" class="site-footer">
+    <div class="wrap">
+      <strong>กองส่งเสริมการระงับข้อพิพาท กรมคุ้มครองสิทธิและเสรีภาพ</strong>
+      <p>อาคารกระทรวงยุติธรรม ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร 10210</p>
+      <small>KSR-DLibrary Version 1.0 • กสร. ห้องสมุดดิจิทัล</small>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

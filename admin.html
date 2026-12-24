@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>จัดการคลังเอกสาร · KSR-DLibrary</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="js/admin-main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand brand-link" href="index.html">
+        <img src="branding/logo-rlpd.png" alt="โลโก้กรมคุ้มครองสิทธิและเสรีภาพ" class="brand-logo">
+        <div>KSR-DLibrary<small>ระบบจัดการคลังเอกสาร</small></div>
+      </a>
+      <div class="admin-header-actions">
+        <span id="staff-pill" class="staff-pill" hidden></span>
+        <a href="index.html" class="btn-secondary btn-compact">หน้าชั้นหนังสือ</a>
+        <button type="button" id="logout-btn" class="btn-secondary btn-compact" hidden>ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="wrap">
+      <section id="auth-loading" class="empty-state">กำลังตรวจสอบสิทธิ์ผู้ใช้งาน…</section>
+
+      <section id="auth-gate" class="auth-shell" hidden>
+        <h1>เข้าสู่ระบบจัดการคลังเอกสาร</h1>
+        <p class="auth-sub">ระบบห้องสมุดดิจิทัลใช้การยืนยันตัวตนรวมศูนย์ผ่าน <strong>All KSR</strong> เท่านั้น ไม่มีบัญชีหรือรหัสผ่านแยกต่างหาก</p>
+        <div id="auth-error" class="alert-box alert-error" role="alert" hidden></div>
+
+        <div class="auth-form">
+          <a id="all-ksr-sso-btn" href="https://all-ksr.vercel.app/dlibrary-bridge" class="btn-primary">เข้าสู่ระบบผ่าน All KSR →</a>
+        </div>
+
+        <div class="auth-links">
+          <span>ยังไม่มีบัญชีเจ้าหน้าที่? <a id="all-ksr-login-link" href="https://all-ksr.vercel.app/login?next=/dlibrary-bridge">ลงทะเบียนผ่านระบบ All KSR ↗</a></span>
+          <span>เมื่อลงทะเบียนแล้ว กรุณาให้ผู้ดูแลระบบติ๊กเปิดสิทธิ์ <strong>ห้องสมุด</strong> ในระบบทำเนียบบุคลากร All KSR เพื่อเข้าใช้งานหน้านี้</span>
+        </div>
+      </section>
+
+      <section id="admin-app" hidden>
+        <div class="stats-grid" id="stats-grid"></div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="เมนูจัดการหลังบ้าน">
+            <button type="button" class="tab-btn" role="tab" data-tab="documents" aria-selected="true">คลังเอกสาร</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="trash" aria-selected="false" hidden>ถังขยะ</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="staff" aria-selected="false" hidden>เจ้าหน้าที่ผู้รับผิดชอบ</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="audit" aria-selected="false" hidden>ประวัติการทำงาน</button>
+          </div>
+          <button type="button" id="add-doc-btn" class="btn-primary">+ เพิ่มเอกสารใหม่</button>
+        </div>
+
+        <div id="tab-documents-panel">
+          <div class="filters-bar">
+            <div class="field">
+              <input type="search" id="admin-search" aria-label="ค้นหาเอกสาร" placeholder="ค้นหาชื่อเอกสาร รหัส คำสำคัญ หรือผู้อัปโหลด…">
+            </div>
+            <div class="field">
+              <select id="admin-category-filter" aria-label="กรองหมวดหมู่">
+                <option value="all">ทุกหมวดหมู่</option>
+                <option value="manual">คู่มือ</option>
+                <option value="form">แบบฟอร์ม</option>
+                <option value="law">กฎหมาย</option>
+                <option value="document">เอกสาร</option>
+              </select>
+            </div>
+            <div class="field">
+              <select id="admin-status-filter" aria-label="กรองสถานะ">
+                <option value="all">ทุกสถานะ</option>
+                <option value="published">เผยแพร่แล้ว</option>
+                <option value="pending_review">รอตรวจสอบ</option>
+                <option value="draft">ฉบับร่าง</option>
+                <option value="archived">ซ่อนไว้</option>
+              </select>
+            </div>
+          </div>
+          <div id="admin-doc-list" class="admin-list" aria-live="polite"></div>
+        </div>
+
+        <div id="tab-staff-panel" hidden></div>
+        <div id="tab-audit-panel" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="doc-modal" closedby="closerequest" aria-labelledby="doc-modal-title">
+    <div class="modal-head">
+      <h1 id="doc-modal-title">เพิ่มเอกสารใหม่</h1>
+      <button type="button" id="doc-modal-close" class="btn-secondary btn-compact" aria-label="ปิดหน้าต่าง">ปิด</button>
+    </div>
+    <form id="doc-form">
+      <div class="modal-body">
+        <div id="doc-form-error" class="alert-box alert-error" role="alert" hidden></div>
+        <div class="form-split">
+          <div class="form-col">
+            <div class="field">
+              <label for="doc-title">ชื่อเอกสาร *</label>
+              <input type="text" id="doc-title" required placeholder="เช่น คู่มือการเบิกจ่ายค่าตอบแทนผู้ไกล่เกลี่ย" autofocus>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="doc-category">หมวดหมู่ *</label>
+                <select id="doc-category" required>
+                  <option value="manual">คู่มือ</option>
+                  <option value="form">แบบฟอร์ม</option>
+                  <option value="law">กฎหมาย</option>
+                  <option value="document">เอกสาร</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="doc-code">รหัสอ้างอิงเอกสาร</label>
+                <input type="text" id="doc-code" placeholder="เช่น กสร.-04/2570">
+              </div>
+            </div>
+            <div class="field">
+              <label for="doc-description">คำอธิบายย่อ</label>
+              <textarea id="doc-description" placeholder="สรุปเนื้อหาสั้นๆ 1–2 บรรทัดสำหรับแสดงบนการ์ดและหน้าอ่าน"></textarea>
+            </div>
+            <div class="field">
+              <label for="doc-keywords">คำสำคัญสำหรับค้นหา</label>
+              <input type="text" id="doc-keywords" placeholder="เช่น ศกช, ไกล่เกลี่ย, แบบฟอร์ม, หนังสือรับรอง">
+            </div>
+
+            <div class="field">
+              <label for="doc-source-type">แหล่งจัดเก็บไฟล์เอกสาร *</label>
+              <select id="doc-source-type" required>
+                <option value="storage_pdf">อัปโหลดไฟล์ PDF โดยตรง (ไม่เกิน 5 MB)</option>
+                <option value="external_gdrive">แนบลิงก์ Google Drive (สำหรับไฟล์ขนาดใหญ่เกิน 5 MB)</option>
+                <option value="external_url">แนบลิงก์ OneDrive / เว็บทางการ / วิดีโอ</option>
+                <option value="static" id="opt-static-source" hidden>ไฟล์คู่มือ HTML ภายในระบบ (เฉพาะ Admin)</option>
+              </select>
+            </div>
+
+            <div id="pdf-upload-group" class="field">
+              <label for="doc-pdf-file">เลือกไฟล์ PDF (ไม่เกิน 5 MB)</label>
+              <div class="dropzone" id="pdf-dropzone">
+                <input type="file" id="doc-pdf-file" accept="application/pdf,.pdf">
+                <p id="pdf-file-status" class="field-hint">ลากวางไฟล์ PDF ที่นี่ หรือกดเลือกไฟล์จากเครื่อง</p>
+              </div>
+            </div>
+
+            <div id="external-url-group" class="field" hidden>
+              <label for="doc-file-url" id="doc-file-url-label">ลิงก์เอกสาร *</label>
+              <div class="pw-row">
+                <input type="text" id="doc-file-url" placeholder="https://drive.google.com/file/d/...">
+                <button type="button" id="test-url-btn" class="btn-secondary btn-compact">ทดลองเปิด ↗</button>
+              </div>
+              <div id="gdrive-warning" class="alert-box alert-warn" hidden>
+                กรุณาตั้งค่าการแชร์ใน Google Drive / OneDrive เป็น <strong>"ทุกคนที่มีลิงก์สามารถดูได้"</strong> ก่อนบันทึก และกดปุ่ม "ทดลองเปิด" เพื่อตรวจสอบ
+              </div>
+            </div>
+
+            <div class="field">
+              <label>รูปหน้าปกหนังสือ</label>
+              <div class="cover-tools">
+                <label class="btn-secondary btn-compact">
+                  อัปโหลดภาพปก (ย่อเป็น WebP)
+                  <input type="file" id="doc-cover-file" accept="image/jpeg,image/png,image/webp,image/svg+xml" hidden>
+                </label>
+                <button type="button" id="extract-pdf-cover-btn" class="btn-secondary btn-compact">ดึงหน้าแรกของ PDF</button>
+                <button type="button" id="auto-cover-btn" class="btn-secondary btn-compact">สร้างปกมาตรฐาน กสร.</button>
+              </div>
+              <p id="cover-status" class="field-hint">ระบบจะบีบอัดภาพปกความกว้างไม่เกิน 1,280 px เป็น WebP อัตโนมัติ</p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="doc-sort-order">ลำดับบนชั้นหนังสือ</label>
+                <input type="number" id="doc-sort-order" min="0" step="1" value="10" inputmode="numeric">
+                <p class="field-hint">เลขน้อยแสดงด้านซ้ายสุดก่อน</p>
+              </div>
+              <div class="field">
+                <label for="doc-status">สถานะเอกสาร *</label>
+                <select id="doc-status" required>
+                  <option value="published" id="opt-status-published">เผยแพร่ขึ้นชั้นทันที</option>
+                  <option value="pending_review">ส่งให้ผู้ดูแลระบบตรวจสอบ</option>
+                  <option value="draft">บันทึกเป็นฉบับร่าง</option>
+                  <option value="archived">ซ่อนไว้ก่อน</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="review-note-group" hidden>
+              <label for="doc-review-note">หมายเหตุจากผู้ตรวจทาน</label>
+              <textarea id="doc-review-note" placeholder="ระบุข้อเสนอแนะกรณีส่งกลับแก้ไข"></textarea>
+            </div>
+          </div>
+
+          <aside class="preview-sticky">
+            <span class="preview-label">ตัวอย่างการแสดงผลบนชั้นหนังสือ</span>
+            <div id="live-preview-card"></div>
+          </aside>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="doc-cancel-btn" class="btn-secondary">ยกเลิก</button>
+        <button type="submit" id="doc-save-btn" class="btn-primary">บันทึกเอกสาร</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-modal" closedby="any" aria-labelledby="confirm-title">
+    <div class="modal-head">
+      <h1 id="confirm-title">ยืนยันการดำเนินการ</h1>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message"></p>
+    </div>
+    <form method="dialog" class="modal-foot">
+      <button value="cancel" class="btn-secondary" autofocus>ยกเลิก</button>
+      <button value="confirm" id="confirm-ok-btn" class="btn-danger">ยืนยัน</button>
+    </form>
+  </dialog>
+
+  <footer id="office" class="site-footer">
+    <div class="wrap">
+      <strong>กองส่งเสริมการระงับข้อพิพาท กรมคุ้มครองสิทธิและเสรีภาพ</strong>
+      <p>อาคารกระทรวงยุติธรรม ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร 10210</p>
+      <small>KSR-DLibrary Version 1.0 • กสร. ห้องสมุดดิจิทัล</small>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
