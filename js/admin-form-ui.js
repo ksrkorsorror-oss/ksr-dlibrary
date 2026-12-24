@@ -63,7 +63,7 @@ export function setupDocumentFormModal({ getStaff, onSaved, showToast }) {
   const renderPreview = () => {
     const title = els.title.value.trim() || 'ชื่อเอกสารตัวอย่าง';
     const cat = els.category.value;
-    const src = els.sourceType.value;
+    const src = els.sourceType.value === 'upload_gdrive' ? 'external_gdrive' : els.sourceType.value;
     const desc = els.description.value.trim();
     const coverSrc =
       state.previewCoverUrl ||
@@ -86,10 +86,10 @@ export function setupDocumentFormModal({ getStaff, onSaved, showToast }) {
 
   const syncSourceUI = () => {
     const src = els.sourceType.value;
-    const isPdf = src === 'storage_pdf';
-    els.pdfGroup.hidden = !isPdf;
-    els.urlGroup.hidden = isPdf;
-    els.extractPdfBtn.hidden = !isPdf;
+    const isPdfUpload = src === 'upload_gdrive';
+    els.pdfGroup.hidden = !isPdfUpload;
+    els.urlGroup.hidden = isPdfUpload;
+    els.extractPdfBtn.hidden = !isPdfUpload;
     els.gdriveWarn.hidden = src !== 'external_gdrive' && src !== 'external_url';
     els.urlLabel.textContent =
       src === 'static'
@@ -169,11 +169,15 @@ export function setupDocumentFormModal({ getStaff, onSaved, showToast }) {
       els.code.value = doc?.library_code || '';
       els.description.value = doc?.library_description || '';
       els.keywords.value = doc?.library_keywords || '';
-      els.sourceType.value = doc?.library_source_type || 'storage_pdf';
-      els.urlInput.value = doc && doc.library_source_type !== 'storage_pdf' ? doc.library_file_path || '' : '';
-      els.pdfStatus.textContent = doc?.library_storage_path
-        ? `มีไฟล์ PDF เดิมอยู่แล้ว (${formatBytes(doc.library_file_size_bytes) || 'PDF'}) — เลือกไฟล์ใหม่หากต้องการแทนที่`
-        : 'ลากวางไฟล์ PDF ที่นี่ หรือกดเลือกไฟล์จากเครื่อง';
+      els.sourceType.value = doc
+        ? doc.library_source_type === 'storage_pdf'
+          ? 'upload_gdrive'
+          : doc.library_source_type
+        : 'upload_gdrive';
+      els.urlInput.value = doc ? doc.library_file_path || '' : '';
+      els.pdfStatus.textContent = doc?.library_file_path
+        ? 'มีไฟล์เอกสารเดิมอยู่แล้ว — เลือกไฟล์ PDF ใหม่หากต้องการอัปโหลดทับเข้า Google Drive'
+        : 'ลากวางไฟล์ PDF ที่นี่ ระบบจะอัปโหลดเข้าโฟลเดอร์ Google Drive กลางของ กสร. อัตโนมัติ (ไม่เปลืองโควต้า Supabase)';
       els.sortOrder.value = String(doc ? Number(doc.library_sort_order || 0) : defaultSortOrder);
       els.status.value = doc?.library_status || (staff?.canPublish ? 'published' : 'pending_review');
       els.reviewNote.value = doc?.library_review_note || '';

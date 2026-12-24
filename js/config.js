@@ -5,13 +5,16 @@ export const DEFAULT_PROD_SUPABASE_ANON_KEY =
 export const DEFAULT_TRAIN_SUPABASE_URL = 'https://afjhwpukehmlcklvzkfa.supabase.co';
 export const DEFAULT_TRAIN_SUPABASE_ANON_KEY = 'sb_publishable_56om9BD_dHXABuzGG2ZvFQ_SBSWFsIZ';
 
+export const CENTRAL_GDRIVE_FOLDER_ID = '1olFb9SoEkejp-NfJPw0rVEFazdB4NaJW';
+export const CENTRAL_GDRIVE_FOLDER_URL = `https://drive.google.com/drive/folders/${CENTRAL_GDRIVE_FOLDER_ID}`;
+
 export const STORAGE_BUCKETS = {
   FILES: 'library-files',
   COVERS: 'library-covers',
 };
 
 export const FILE_LIMITS = {
-  PDF_MAX_BYTES: 5 * 1024 * 1024, // 5 MB
+  PDF_DIRECT_MAX_BYTES: 3 * 1024 * 1024, // 3 MB สำหรับส่งตรงเข้า Google Drive ผ่านเซิร์ฟเวอร์
   COVER_MAX_WIDTH: 1280,
   COVER_WEBP_QUALITY: 0.8,
   PAGE_SIZE: 12,

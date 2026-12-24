@@ -114,19 +114,22 @@
             <div class="field">
               <label for="doc-source-type">แหล่งจัดเก็บไฟล์เอกสาร *</label>
               <select id="doc-source-type" required>
-                <option value="storage_pdf">อัปโหลดไฟล์ PDF โดยตรง (ไม่เกิน 5 MB)</option>
-                <option value="external_gdrive">แนบลิงก์ Google Drive (สำหรับไฟล์ขนาดใหญ่เกิน 5 MB)</option>
+                <option value="upload_gdrive">อัปโหลดไฟล์ PDF เข้า Google Drive กลาง กสร. (ไม่เกิน 3 MB)</option>
+                <option value="external_gdrive">แนบลิงก์ Google Drive (สำหรับไฟล์ขนาดใหญ่เกิน 3 MB / โฟลเดอร์)</option>
                 <option value="external_url">แนบลิงก์ OneDrive / เว็บทางการ / วิดีโอ</option>
                 <option value="static" id="opt-static-source" hidden>ไฟล์คู่มือ HTML ภายในระบบ (เฉพาะ Admin)</option>
               </select>
             </div>
 
             <div id="pdf-upload-group" class="field">
-              <label for="doc-pdf-file">เลือกไฟล์ PDF (ไม่เกิน 5 MB)</label>
+              <label for="doc-pdf-file">เลือกไฟล์ PDF เพื่อส่งเข้า Google Drive กลาง กสร. (ไม่เกิน 3 MB)</label>
               <div class="dropzone" id="pdf-dropzone">
                 <input type="file" id="doc-pdf-file" accept="application/pdf,.pdf">
-                <p id="pdf-file-status" class="field-hint">ลากวางไฟล์ PDF ที่นี่ หรือกดเลือกไฟล์จากเครื่อง</p>
+                <p id="pdf-file-status" class="field-hint">ลากวางไฟล์ PDF ที่นี่ ระบบจะอัปโหลดเข้าโฟลเดอร์ Google Drive กลางของ กสร. อัตโนมัติ (ไม่เปลืองโควต้า Supabase)</p>
               </div>
+              <p class="field-hint">
+                หากไฟล์เกิน 3 MB ให้กด <a href="https://drive.google.com/drive/folders/1olFb9SoEkejp-NfJPw0rVEFazdB4NaJW" target="_blank" rel="noopener noreferrer"><strong>เปิดโฟลเดอร์กลาง กสร. ใน Google Drive ↗</strong></a> เพื่อวางไฟล์ แล้วสลับมาใช้โหมดแนบลิงก์ Google Drive
+              </p>
             </div>
 
             <div id="external-url-group" class="field" hidden>
@@ -136,7 +139,7 @@
                 <button type="button" id="test-url-btn" class="btn-secondary btn-compact">ทดลองเปิด ↗</button>
               </div>
               <div id="gdrive-warning" class="alert-box alert-warn" hidden>
-                กรุณาตั้งค่าการแชร์ใน Google Drive / OneDrive เป็น <strong>"ทุกคนที่มีลิงก์สามารถดูได้"</strong> ก่อนบันทึก และกดปุ่ม "ทดลองเปิด" เพื่อตรวจสอบ
+                แนะนำวางไฟล์ไว้ใน <a href="https://drive.google.com/drive/folders/1olFb9SoEkejp-NfJPw0rVEFazdB4NaJW" target="_blank" rel="noopener noreferrer"><strong>โฟลเดอร์กลาง กสร. บน Google Drive ↗</strong></a> และตรวจสอบการแชร์เป็น <strong>"ทุกคนที่มีลิงก์สามารถดูได้"</strong> ก่อนบันทึก
               </div>
             </div>
 

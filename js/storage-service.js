@@ -8,40 +8,64 @@ function randomUuid() {
   return `${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
 }
 
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      const comma = result.indexOf(',');
+      resolve(comma >= 0 ? result.slice(comma + 1) : result);
+    };
+    reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์ PDF ได้'));
+    reader.readAsDataURL(file);
+  });
+}
+
 export function validatePdfFile(file) {
   if (!file) return 'กรุณาเลือกไฟล์ PDF';
   const isPdfType = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
   if (!isPdfType) {
     return 'อนุญาตเฉพาะไฟล์ PDF เท่านั้น (ไฟล์ HTML แบบโต้ตอบสงวนให้ผู้ดูแลระบบนำเข้าทางโฟลเดอร์ระบบ)';
   }
-  if (file.size > FILE_LIMITS.PDF_MAX_BYTES) {
-    return 'ไฟล์ PDF มีขนาดเกิน 5 MB กรุณาอัปโหลดขึ้น Google Drive แล้วเลือกโหมดแนบลิงก์คลาวด์แทน';
+  if (file.size > FILE_LIMITS.PDF_DIRECT_MAX_BYTES) {
+    return 'ไฟล์ PDF มีขนาดเกิน 3 MB กรุณาสลับไปโหมด "แนบลิงก์ Google Drive" แล้วกดเปิดโฟลเดอร์กลางเพื่อวางไฟล์และคัดลอกลิงก์มาแปะแทน';
   }
   return null;
 }
 
-export async function uploadPdfToStorage(file, userId) {
+export async function uploadPdfToGoogleDrive(file, category = 'manual') {
   const validationError = validatePdfFile(file);
   if (validationError) throw new Error(validationError);
-  if (!userId) throw new Error('ไม่พบรหัสผู้ใช้งานสำหรับอัปโหลดไฟล์');
 
-  const storagePath = `${userId}/${randomUuid()}.pdf`;
-  const { error } = await supabase.storage
-    .from(STORAGE_BUCKETS.FILES)
-    .upload(storagePath, file, {
-      contentType: 'application/pdf',
-      cacheControl: '3600',
-      upsert: false,
-    });
-
-  if (error) {
-    throw new Error(`อัปโหลดไฟล์ PDF ไม่สำเร็จ: ${error.message}`);
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) {
+    throw new Error('เซสชันหมดอายุ กรุณาเข้าห้องสมุดผ่าน All KSR ใหม่อีกครั้ง');
   }
 
-  const { data } = supabase.storage.from(STORAGE_BUCKETS.FILES).getPublicUrl(storagePath);
+  const base64 = await fileToBase64(file);
+  const safeName = `${Date.now()}_${file.name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9._-]/g, '_')}`;
+
+  const res = await fetch('/api/storage/upload-gdrive', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session.access_token}`,
+    },
+    body: JSON.stringify({
+      fileName: safeName,
+      mimeType: 'application/pdf',
+      category,
+      base64,
+    }),
+  });
+
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.ok || !json.url) {
+    throw new Error(json.error || 'อัปโหลดไฟล์ PDF เข้า Google Drive ไม่สำเร็จ');
+  }
+
   return {
-    publicUrl: data.publicUrl,
-    storagePath,
+    publicUrl: json.url,
     sizeBytes: file.size,
   };
 }

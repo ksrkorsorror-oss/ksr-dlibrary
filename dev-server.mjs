@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ssoHandler from './api/auth/ksr-sso.js';
 import publicConfigHandler from './api/public-config.js';
+import uploadGdriveHandler from './api/storage/upload-gdrive.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
@@ -52,6 +53,12 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/api/public-config') {
     await loadEnvFile();
     return publicConfigHandler(req, res);
+  }
+  if (url.pathname === '/api/storage/upload-gdrive') {
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.GAS_DRIVE_BRIDGE_URL) {
+      await loadEnvFile();
+    }
+    return uploadGdriveHandler(req, res);
   }
 
   let relPath = decodeURIComponent(url.pathname);
